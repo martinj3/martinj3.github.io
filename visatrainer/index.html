@@ -19,6 +19,7 @@
 html { line-height: 1.15; text-size-adjust: 100%; }
 body { margin: 0px; }
 h1 { font-size: 2em; margin: 0.67em 0px; }
+hr { box-sizing: content-box; height: 0px; overflow: visible; }
 a { background-color: transparent; }
 b, strong { font-weight: bolder; }
 img { border-style: none; }
@@ -54,9 +55,12 @@ h2, .h2 { font-size: 1.33rem; }
 a { line-height: inherit; color: rgb(15, 104, 201); text-decoration: none; cursor: pointer; }
 a:hover, a:focus { color: rgb(13, 89, 173); }
 a img { border: 0px; }
+hr { clear: both; max-width: 66.6667rem; height: 0px; margin: 1.11111rem auto; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(202, 202, 202); }
 ul, ol, dl { margin-bottom: 1rem; list-style-position: outside; line-height: 1.6; }
 li { font-size: inherit; }
 ul { margin-left: 1.25rem; list-style-type: disc; }
+ol { margin-left: 1.25rem; }
+ul ul, ol ul, ul ol, ol ol { margin-left: 1.25rem; margin-bottom: 0px; }
 figure { margin: 0px; }
 .text-center { text-align: center; }
 @media print {
@@ -343,7 +347,26 @@ div.dt-buttons { float: none !important; text-align: center; }
 .main-nav__social { display: none; }
 }
 /* /Content/bootstrap-datetimepicker.min.css (trimmed) */
+.bootstrap-datetimepicker-widget { list-style: none; }
+.bootstrap-datetimepicker-widget .list-unstyled { margin: 0px; }
+.bootstrap-datetimepicker-widget .picker-switch { text-align: center; }
+.bootstrap-datetimepicker-widget .picker-switch::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: "Toggle Date and Time Screens"; }
+.bootstrap-datetimepicker-widget table { width: 100%; margin: 0px; }
+.bootstrap-datetimepicker-widget table td, .bootstrap-datetimepicker-widget table th { text-align: center; border-radius: 4px; }
+.bootstrap-datetimepicker-widget table th { height: 20px; line-height: 20px; width: 20px; }
+.bootstrap-datetimepicker-widget table th.picker-switch { width: 145px; }
+.bootstrap-datetimepicker-widget table th.dtpicker-prev::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: "Previous Month"; }
+.bootstrap-datetimepicker-widget table th.dtpicker-next::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: "Next Month"; }
+.bootstrap-datetimepicker-widget table thead tr:first-child th { cursor: pointer; }
+.bootstrap-datetimepicker-widget table thead tr:first-child th:hover { background: rgb(238, 238, 238); }
+.bootstrap-datetimepicker-widget table td { height: 54px; line-height: 54px; width: 54px; }
+.bootstrap-datetimepicker-widget table td.day { height: 20px; line-height: 20px; width: 20px; }
+.bootstrap-datetimepicker-widget table td.day:hover, .bootstrap-datetimepicker-widget table td.hour:hover, .bootstrap-datetimepicker-widget table td.minute:hover, .bootstrap-datetimepicker-widget table td.second:hover { background: rgb(238, 238, 238); cursor: pointer; }
+.bootstrap-datetimepicker-widget table td.old, .bootstrap-datetimepicker-widget table td.new { color: rgb(119, 119, 119); }
+.bootstrap-datetimepicker-widget table td.active, .bootstrap-datetimepicker-widget table td.active:hover { background-color: rgb(51, 122, 183); color: rgb(255, 255, 255); text-shadow: rgba(0, 0, 0, 0.25) 0px -1px 0px; }
+.bootstrap-datetimepicker-widget table td.disabled, .bootstrap-datetimepicker-widget table td.disabled:hover { background: none; color: rgb(119, 119, 119); cursor: not-allowed; }
 /* /Content/Stylesheets/Timeline/Timeline.css (trimmed) */
+.cd-horizontal-timeline ol, .cd-horizontal-timeline ul, .timeline, .timeline > li { list-style: none; }
 @-webkit-keyframes cd-enter-right { 
   0% { transform: translateX(100%); opacity: 0; }
   100% { transform: translateX(0px); opacity: 1; }
@@ -360,7 +383,27 @@ div.dt-buttons { float: none !important; text-align: center; }
   0% { transform: translateX(-100%); opacity: 0; }
   100% { transform: translateX(0px); opacity: 1; }
 }
+.cd-horizontal-timeline { transition: opacity 0.2s; opacity: 0; }
+.cd-horizontal-timeline::before { display: none; content: "mobile"; }
+.cd-horizontal-timeline .events-content { position: relative; overflow: hidden; width: 100%; margin: 2em 0px; transition: height 0.4s; }
+.cd-horizontal-timeline .events-content li { position: absolute; z-index: 1; top: 0px; left: 0px; width: 100%; padding: 0px 5%; transform: translateX(-100%); animation-duration: 0.4s; animation-timing-function: ease-in-out; opacity: 0; }
+.cd-horizontal-timeline .events-content li > * { max-width: 800px; margin: 0px auto; }
+.cd-horizontal-timeline .events-content li.selected { position: relative; z-index: 2; transform: translateX(0px); opacity: 1; }
+.cd-horizontal-timeline.loaded { opacity: 1; }
+.fascia { cursor: pointer; margin-bottom: 50px !important; }
+.act { color: white; box-shadow: rgb(136, 136, 136) 5px 7px; background-color: rgb(15, 104, 201) !important; }
+@media screen and (min-width: 960px) {
+ol { column-gap: 2em; }
+.act { width: 65%; }
+}
 /* /Content/Stylesheets/Index.css (trimmed) */
+section.calendario { margin-top: 20px; }
+section.calendario hr { width: 70%; }
+section.calendario .picker-switch, .dow { color: rgb(65, 138, 200); }
+section.calendario .active, .today::after { background-color: rgb(65, 138, 200); }
+#datetimepicker .day.active { pointer-events: none; }
+#datetimepicker .day:not(.disabled) { color: rgb(48, 116, 174); font-weight: bold; }
+#datetimepicker .day.active { color: white; }
 /* /Content/css/bootstrap-select.css (trimmed) */
 @-webkit-keyframes bs-notify-fadeOut { 
   0% { opacity: 0.9; }
@@ -611,9 +654,27 @@ table.dataTable thead .sorting {
 .pm-ts-links { font-size: 8px; color: #232323; }
 .pm-ts-links span { text-decoration: underline; }
 @keyframes pm-ts-rot { to { transform: rotate(360deg); } }
-/* placeholder page */
-#view-placeholder .heading-container { padding: 40px 0 80px; }
-#view-placeholder p { max-width: 640px; margin: 10px auto; }
+/* calendar page: inline <style> of the real page (05_calendar_dec13), verbatim */
+.timeline { display: none; }
+.availableDay { background-color: green !important; color: white !important; cursor: pointer; }
+.notAvailableDay { background-color: red !important; color: white !important; pointer-events: none; }
+.dot { display: inline-block; margin-right: 5px; height: 10px; width: 10px; background-color: green; color: green; border-radius: 50%; }
+.dotRed { background-color: red !important; color: red !important; }
+.dotBlue { background-color: #3074AE !important; color: #3074AE !important; }
+.dotGrey { background-color: #777 !important; color: #777 !important; }
+.notAvailableFascia { pointer-events: none; color: red; }
+.jconfirm-box-container { margin-left: 18%; }
+/* practice-copy additions for the calendar (guesses, marked) */
+#pm-cal td.availableDay.pm-sel { background-color: #3074AE !important; }   /* guess: the legend's "Day selected" colour on the clicked green day */
+#pm-cal td.day.disabled, #pm-cal td.day.old, #pm-cal td.day.new { cursor: default; }
+#pm-cal-slots:empty { min-height: 1px; }
+#loader-facility { position: fixed; inset: 0; z-index: 1000; background: rgba(255,255,255,.35); }  /* the real loader.css was not saved: plain spinner */
+#loader-facility::after { content: ''; position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; border: 5px solid #0f68c9; border-top-color: transparent; animation: pm-ts-rot .8s linear infinite; }
+#pm-cal-done, #pm-otp { max-width: 640px; margin: 30px auto 0; text-align: left; }
+.pm-guess { background: #fff3bf; border: 1px dashed #b08900; color: #5c4700; padding: 6px 10px; font-size: 14px; }
+#pm-otp-form { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#pm-otp-form label { font-weight: 700; }
+#pm-otp-code { width: 160px; height: 44px; font-size: 22px; letter-spacing: .2em; text-align: center; border: 1px solid #888; }
 </style>
 </head>
 <body class="loggedin">
@@ -901,12 +962,54 @@ table.dataTable thead .sorting {
         </div>
     </div>
 </form>
-<div id="view-placeholder" data-view="placeholder" hidden>
-    <div class="heading-container">
-        <h1>Calendar step not captured</h1>
-        <p>In the real flow the next page would be the booking calendar, then a time slot, then a one-time code sent by e-mail.</p>
-        <p>Those pages have never been recorded, so this practice copy stops here. Your results are shown in the trainer panel.</p>
+<div id="view-calendar" data-view="calendar" hidden>
+<div id="loader-facility" class="loader" style="display: none;"></div>
+<div class="heading-container">
+    <div id="loader-content" style="display: block;">
+        <h1 class="heading-container">Appointments for Schengen Visa requests</h1>
+        <h2>Select an available date and time slot</h2>
+        <section class="calendario" style="display: block;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <div id="datetimepicker"><div class="bootstrap-datetimepicker-widget usetwentyfour"><ul class="list-unstyled"><table class="table-condensed"><tbody><tr></tr></tbody></table><ul><div class="datepicker"><div class="datepicker-days"><table class="table-condensed" id="pm-cal"><thead><tr><th class="dtpicker-prev" data-action="previous" id="pm-cal-prev" tabindex="0"><span title="Previous Month">&lt;</span></th><th class="picker-switch" data-action="pickerSwitch" colspan="5" title="Select Month" id="pm-cal-title">aprile 2027</th><th class="dtpicker-next" data-action="next" id="pm-cal-next" tabindex="0"><span title="Next Month"> &gt;</span></th></tr><tr><th class="dow">lu</th><th class="dow">ma</th><th class="dow">me</th><th class="dow">gi</th><th class="dow">ve</th><th class="dow">sa</th><th class="dow">do</th></tr></thead><tbody id="pm-cal-body"><tr><td data-action="selectDay" class="day old disabled">29</td><td data-action="selectDay" class="day disabled notAvailableDay active">1</td><td data-action="selectDay" class="day availableDay">2</td><td data-action="selectDay" class="day weekend disabled">3</td><td data-action="selectDay" class="day disabled">4</td><td data-action="selectDay" class="day new weekend disabled">5</td><td data-action="selectDay" class="day availableDay active pm-sel">6</td></tr></tbody></table></div></div></ul></ul></div></div>
+                    </div>
+                    <div style="width: 70%">
+                        <section class="cd-horizontal-timeline loaded" style="display: block;">
+                            <div class="events-content" style="display: block;"><ol class="ol"><li class="selected" id="pm-cal-slots"><div class="fascia notAvailableFascia"><div><div class="dot dotRed"></div><span>09:30 - 10:30</span><br><span>(0)</span></div></div><div class="fascia act"><div><div class="dot"></div><span>11:00 - 12:00</span><br><span>(1)</span></div></div></li></ol></div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            <hr>
+        </section>
+        <div style="text-align:left;" class="pm-legend">
+            <div><span class="dot"></span><span>Available</span></div>
+            <div><span class="dot dotRed"></span><span>Not available</span></div>
+            <div><span class="dot dotBlue"></span><span>Day selected</span></div>
+            <div><span class="dot dotGrey"></span><span>Days not configured</span></div>
+        </div>
+        <div class="footing-container">
+                <button type="submit" class="button primary" id="btnPrenotaNoOtp">Book</button>
+        </div>
+        <div id="pm-cal-done" hidden>
+            <p class="pm-guess">PRACTICE: the real page now goes to the address the server sends back (not captured yet).</p>
+            <h2>Practice booking complete</h2>
+        </div>
+        <div id="pm-otp" hidden>
+            <p class="pm-guess">UNCONFIRMED PRACTICE STEP — the real calendar page captured on Dec 13 has no code step (its code button is commented out). Layout and wording are a guess.</p>
+            <div id="pm-otp-sent" style="color:green;"><p>A one-time code (OTP) has been sent to your e-mail address.</p></div>
+            <div id="pm-otp-invalid" style="display:none; color:red;"><p>The code is not valid. Check the e-mail and try again.</p></div>
+            <span id="pm-otp-timer-label" style="color:#FF0000;display:block;margin-top:8px;">You will be able to request a new OTP in <strong id="pm-otp-timer">60</strong> seconds</span>
+            <form id="pm-otp-form" autocomplete="off">
+                <label for="pm-otp-code">OTP code</label>
+                <input id="pm-otp-code" type="text" inputmode="numeric" maxlength="6" autocomplete="off">
+                <button type="submit" class="button primary" id="pm-otp-confirm">Confirm</button>
+            </form>
+            <p id="pm-otp-done" hidden><b>Practice booking complete.</b></p>
+        </div>
     </div>
+</div>
 </div>
     </main>
 <footer class="footer"><div class="footer__container"><div class="footer__info"><p>Form practice trainer<br>A personal training page for rehearsing a timed web form.<br>Not affiliated with any government, ministry, embassy or consulate.<br>It collects and sends nothing.<br><br></p></div><div class="footer__info"><ul><li><span>Practice copy</span></li><li><span>Works offline</span></li><li><span>No data leaves this page</span></li><li><span>&nbsp;</span></li></ul></div><nav class="footer__nav"><ul><li><span>&nbsp;</span></li><li><span>&nbsp;</span></li><li><span>&nbsp;</span></li><li><span>&nbsp;</span></li></ul></nav></div></footer>
@@ -946,10 +1049,12 @@ var FACES = [                // [up to (s), emoji, meaning]; value <= limit pick
   [GOAL_SECONDS + 7, '\u{1F61F}', 'worried: 5 to 7 s over the goal'],
   [GOAL_SECONDS + 9, '\u{1F622}', 'crying: 7 to 9 s over the goal'],
   [Infinity, '\u{1F62D}', 'sobbing: more than 9 s over the goal']];
-function headBand(v) { for (var i = 0; i < HEAD_BANDS.length; i++) if (v <= HEAD_BANDS[i][0] + 1e-9) return HEAD_BANDS[i]; }
-function faceFor(v, valid) { // -> {emoji, meaning}
-  if (!valid || v == null) return { emoji: '\u{1F62D}', meaning: 'sobbing: no valid submit' };
-  for (var i = 0; i < FACES.length; i++) if (v <= FACES[i][0] + 1e-9) return { emoji: FACES[i][1], meaning: FACES[i][2] };
+// the bands and faces are defined as offsets from a goal; the form headline uses GOAL_SECONDS, the calendar and code scores their own goals
+function headBand(v, goal) { var o = goal == null ? 0 : goal - GOAL_SECONDS; for (var i = 0; i < HEAD_BANDS.length; i++) if (v <= HEAD_BANDS[i][0] + o + 1e-9) return HEAD_BANDS[i]; }
+function faceFor(v, valid, goal) { // -> {emoji, meaning}
+  if (!valid || v == null) return { emoji: '\u{1F62D}', meaning: goal == null ? 'sobbing: no valid submit' : 'sobbing: not completed' };
+  var o = goal == null ? 0 : goal - GOAL_SECONDS;
+  for (var i = 0; i < FACES.length; i++) if (v <= FACES[i][0] + o + 1e-9) return { emoji: FACES[i][1], meaning: FACES[i][2] };
 }
 var BAR_FULL_SCALE = 10;     // seconds shown by a full-width bar (longer values are clamped, the number is always printed)
 var THRESHOLDS = {           // [green up to, yellow up to] in seconds; above the second value = red
@@ -960,16 +1065,24 @@ var THRESHOLDS = {           // [green up to, yellow up to] in seconds; above th
   passportToReason: [0.5, 1.2],  // Passport type -> Reason for visit (Tab, T O)
   lastToSubmit:     [1.5, 3.0],  // last field set -> FORWARD clicked (or Enter submit)
   confirm:          [0.4, 1.0],  // confirm dialog open -> answered
-  cancelLost:       [0.0, 1.0]   // time lost to cancelled confirm dialogs
+  cancelLost:       [0.0, 1.0],  // time lost to cancelled confirm dialogs
+  calMonth:         [0.5, 1.0],  // calendar: previous action -> month arrow click
+  calDay:           [1.0, 2.0],  // calendar: month shown (or previous action) -> day click (includes finding the green day)
+  calSlot:          [0.6, 1.2],  // calendar: day -> slot click
+  calBook:          [0.6, 1.2]   // calendar: slot -> BOOK click
 };
+var CAL_BASE = 1.0, CAL_PER_CLICK = 0.5; // calendar goal = base + per click x (month clicks + green day unless shown by itself + band + Book) + the month waits
+var CODE_GOAL = 5.0;                     // code step goal: e-mail arrived -> code confirmed
+var RELEASE_AHEAD_DAYS = 112;            // each Rome weekday at 00:00 releases the single day 16 weeks ahead (observed Dec 13-14 2026)
+var SELL_OPTIONS = ['never', '30', '40', '50', '60', '75'];
 var RELEASE_OPTIONS = [2, 3, 4, 5, 7, 8, 10, 15], RELEASE_DEFAULT = 3;
 var KEY_WINDOW_MS = 1500;    // a select change counts as "keyboard" if a key was pressed on it within this time and after the last mouse press on it
 
 /* ------------------------------------------------------------------ settings */
 var PRESETS = {
-  recorded: { name: 'As recorded Dec 10', book: 12.3, blank: 8.8, oldPage: 3.9, turnstile: 2.8, reason: 6.3, ddl: 11.5, post: 2.6, soldout: 0.3, reload: 0.5 },
-  half:     { name: 'Half of recorded',               book: 6.15, blank: 4.4, oldPage: 1.95, turnstile: 1.4, reason: 3.15, ddl: 5.75, post: 1.3, soldout: 0.3, reload: 0.5 },
-  instant:  { name: 'Instant (drill input only)', book: 0, blank: 0, oldPage: 0, turnstile: 0, reason: 0, ddl: 0, post: 0, soldout: 0.3, reload: 0.5 }
+  recorded: { name: 'As recorded Dec 10', book: 12.3, blank: 8.8, oldPage: 3.9, turnstile: 2.8, reason: 6.3, ddl: 11.5, post: 2.6, soldout: 0.3, reload: 0.5, calNav: 0.27, calSlots: 0.33, calBook: 2.6 },
+  half:     { name: 'Half of recorded',               book: 6.15, blank: 4.4, oldPage: 1.95, turnstile: 1.4, reason: 3.15, ddl: 5.75, post: 1.3, soldout: 0.3, reload: 0.5, calNav: 0.135, calSlots: 0.165, calBook: 1.3 },
+  instant:  { name: 'Instant (drill input only)', book: 0, blank: 0, oldPage: 0, turnstile: 0, reason: 0, ddl: 0, post: 0, soldout: 0.3, reload: 0.5, calNav: 0, calSlots: 0, calBook: 0 }
 };
 var DELAY_FIELDS = [
   ['book', 'BOOK request: server answer'],
@@ -980,7 +1093,10 @@ var DELAY_FIELDS = [
   ['ddl', 'Booking Type + Passport options arrive'],
   ['post', 'Form POST after confirm OK'],
   ['soldout', 'Sold-out redirect (no load)'],
-  ['reload', 'Services page reload + table']
+  ['reload', 'Services page reload + table'],
+  ['calNav', 'Calendar month availability'],
+  ['calSlots', 'Calendar time slots of a day'],
+  ['calBook', 'Calendar Book answer (a guess)']
 ];
 var SKEY = 'pmTrainer.settings.v1', HKEY = 'pmTrainer.history.v1';
 var memStore = {}, storageOk = true;
@@ -995,20 +1111,32 @@ function lsSet(k, v) {
 var embedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
 var dialogsBlocked = false;
 function copy(o) { return JSON.parse(JSON.stringify(o)); }
-var SETTINGS_VERSION = 2;   // 2: "Halve server waits" (preset Half) became the default
+var SETTINGS_VERSION = 3;   // 2: "Halve server waits" (preset Half) became the default; 3: calendar step, "Places run out at", dropdown arrival
 var settings = (function () {
-  var def = { version: SETTINGS_VERSION, preset: 'half', delays: copy(PRESETS.half), releaseIn: RELEASE_DEFAULT, showClock: true, jitter: true, sellOut: 'off', collapsed: false };
+  var def = { version: SETTINGS_VERSION, preset: 'half', delays: copy(PRESETS.half), releaseIn: RELEASE_DEFAULT, showClock: true, jitter: true, sellOut: 'never', collapsed: false,
+    calOpen: 'current', targetDate: '', arrival: 'random', calendarStep: true, freePlaces: 'random', otpStep: false };
   var st = lsGet(SKEY, null), out = Object.assign({}, def, st && typeof st === 'object' ? st : {}), migrated = false;
   if (st && typeof st === 'object' && !(Number(st.version) >= SETTINGS_VERSION)) {
-    // settings written by an older version: its 'recorded' was only the old default, so apply the new default once;
+    var v = Number(st.version) || 1;
+    // version 1: its 'recorded' was only the old default, so apply the new default once;
     // a deliberate Instant or Custom choice is kept. Everything else (release delay, sell-out, clock, jitter) is kept.
-    if (out.preset !== 'instant' && out.preset !== 'custom') { out.preset = 'half'; out.delays = copy(PRESETS.half); }
+    if (v < 2 && out.preset !== 'instant' && out.preset !== 'custom') { out.preset = 'half'; out.delays = copy(PRESETS.half); }
+    // version 2 and older: sell-out "off/30/45/60/75" became "never/30/40/50/60/75" (45 -> 40, the nearer stricter choice)
+    if (v < 3) { var so = String(out.sellOut); out.sellOut = so === 'off' || so === '' || so === 'undefined' ? 'never' : so === '45' ? '40' : so; }
     out.version = SETTINGS_VERSION; migrated = true;
   }
   if (!out.delays || typeof out.delays !== 'object') out.delays = copy(PRESETS[PRESETS[out.preset] ? out.preset : 'half']);
   delete out.delays.name;
+  ['calNav', 'calSlots', 'calBook'].forEach(function (k) { if (out.delays[k] == null) out.delays[k] = (PRESETS[out.preset] || PRESETS.recorded)[k]; });
   if (RELEASE_OPTIONS.indexOf(Number(out.releaseIn)) < 0) out.releaseIn = RELEASE_DEFAULT;
+  if (SELL_OPTIONS.indexOf(String(out.sellOut)) < 0) out.sellOut = 'never';
+  if (out.calOpen !== 'target') out.calOpen = 'current';
+  if (out.arrival !== 'recorded') out.arrival = 'random';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(out.targetDate || '')) out.targetDate = '';
+  out.calendarStep = out.calendarStep !== false; out.otpStep = out.otpStep === true;
+  if (['random', '1', '2', '3'].indexOf(String(out.freePlaces)) < 0) out.freePlaces = 'random';
   if (migrated) lsSet(SKEY, out);
+  if (window.__pmTrainerCompat) { out.arrival = 'recorded'; out.calendarStep = false; } // older automated tests only: fixed arrival order, stop at the calendar
   return out;
 })();
 function saveSettings() { lsSet(SKEY, settings); }
@@ -1034,13 +1162,14 @@ function pageLater(sec, fn) { pageTimers.push(setTimeout(fn, Math.max(0, sec * 1
 function navLater(sec, fn) { var n = nav; n.timers.push(setTimeout(function () { if (nav === n) fn(); }, Math.max(0, sec * 1000))); }
 
 /* ------------------------------------------------------------------ views */
-var TITLES = { services: 'Form practice trainer [PRACTICE]', form: 'Form practice trainer: booking form [PRACTICE]', placeholder: 'Calendar not captured [PRACTICE]' };
+var TITLES = { services: 'Form practice trainer [PRACTICE]', form: 'Form practice trainer: booking form [PRACTICE]' };
+TITLES.calendar = 'Form practice trainer: calendar [PRACTICE]';
 function showView(v) {
   view = v;
   D.body.classList.toggle('pm-blank', v === 'blank');
   byId('view-services').hidden = v !== 'services';
   byId('bookingForm').hidden = v !== 'form';
-  byId('view-placeholder').hidden = v !== 'placeholder';
+  byId('view-calendar').hidden = v !== 'calendar';
   if (v === 'blank') { if (D.activeElement && D.activeElement.blur) D.activeElement.blur(); D.title = TITLES.form; }
   else D.title = TITLES[v];
   window.scrollTo(0, 0);
@@ -1132,14 +1261,37 @@ function showForm(rec) {
   leavePage(); resetForm(); showView('form');
   if (!active()) return;
   run.formVisibleT = rel();
-  var tt = J('turnstile'), tr = J('reason'), td = J('ddl');
-  run.actual = { book: rec.wait, blank: rec.blank, turnstile: tt, reason: tr, ddl: td };
+  var tt = J('turnstile'), pl = arrivalPlan();
+  run.actual = { book: rec.wait, blank: rec.blank, turnstile: tt, reason: pl.reason, ddl: Math.max(pl.bt, pl.passport) };
+  run.arrival = pl;
   pageLater(tt, turnstileSuccess);
-  pageLater(tr, function () { fillOptions(ddl1, REASONS); if (active()) run.reasonT = rel(); });
-  pageLater(td, getTypeofBooking);
-  pageLater(td + 0.008, function () { fillOptions(ddl0, PASSPORTS); if (active()) { run.passportT = rel(); markReady(); } });
+  // the three lists are requested together at page ready and each arrives once, independently (real page script + Dec 10 log)
+  pageLater(pl.reason, function () { fillOptions(ddl1, REASONS); if (active()) { run.reasonT = rel(); markReady(); } });
+  pageLater(pl.bt, getTypeofBooking);
+  pageLater(pl.passport, function () { fillOptions(ddl0, PASSPORTS); if (active()) { run.passportT = rel(); markReady(); } });
 }
-function markReady() { if (run.btT != null && run.passportT != null && run.ddlReadyT == null) run.ddlReadyT = Math.max(run.btT, run.passportT); }
+var forceArrival = null; // tests only
+function arrivalPlan() { // seconds after the form is shown at which each list's options arrive
+  var L = J('ddl'), R0 = J('reason');
+  if (settings.arrival === 'recorded') return { mode: 'recorded', reason: R0, bt: L, passport: L + 0.008 };
+  var u = Math.random(), m = forceArrival || (u < 0.4 ? 'reasonLast' : u < 0.7 ? 'recordedLike' : 'shuffle'), p;
+  if (m === 'reasonLast') {          // Reason comes 1-3 s after the other two
+    var gap = Math.min(1 + 2 * Math.random(), L * 0.5);
+    p = { reason: L, bt: L - gap - Math.random() * 0.3, passport: L - gap - Math.random() * 0.3 };
+  } else if (m === 'recordedLike') { // as on Dec 10: Reason well before the other two, which arrive together
+    var a = L, b = L + (Math.random() < 0.5 ? 0.008 : -0.008);
+    p = { reason: Math.min(R0, L), bt: a, passport: Math.max(0, b) };
+  } else {                           // any order: Booking Type or Passport last, the other two spread out before it
+    var lastBt = Math.random() < 0.5;
+    function early() { return L * (0.45 + 0.55 * Math.random()) - (L > 0 ? 0.1 : 0); }
+    p = { reason: Math.max(0, early()), bt: lastBt ? L : Math.max(0, early()), passport: lastBt ? Math.max(0, early()) : L };
+  }
+  p.mode = m;
+  return p;
+}
+function markReady() { // "ready" = the last of the three lists has arrived
+  if (run.btT != null && run.passportT != null && run.reasonT != null && run.ddlReadyT == null) run.ddlReadyT = Math.max(run.btT, run.passportT, run.reasonT);
+}
 
 function turnstileSuccess() { ts.classList.add('pm-ts-done'); byId('pm-ts-text').textContent = 'Success!'; if (active()) run.turnstileT = rel(); }
 
@@ -1269,14 +1421,21 @@ function submitPost(via) {
   if (active()) run.actualPost = p;
   navLater(p, postAnswered);
 }
+var forceLate = window.__pmTrainerCompat ? 'redirect' : null; // tests only: 'redirect' | 'calendar'
 function postAnswered() {
   if (active()) run.postEndT = rel();
   if (active() && run.sellOut != null && run.postSentT >= run.sellOut) {
-    nav.stage = 'redirect';
-    reloadServices('after-submit');
+    // both outcomes were seen live and nothing known distinguishes them: pick one at random
+    var how = forceLate || (Math.random() < 0.5 ? 'redirect' : 'calendar');
+    run.lateOutcome = how;
+    if (how === 'redirect') { nav.stage = 'redirect'; reloadServices('after-submit'); }
+    else {
+      finishNav(); showCalendar(true);
+      pageLater(3, function () { endRun('submitted after the simulated sell-out: sold out, calendar with the released day red and both bands (0) (Dec 13 outcome)'); });
+    }
   } else {
-    finishNav(); leavePage(); showView('placeholder');
-    if (active()) { endRun('reached the (uncaptured) calendar step'); }
+    finishNav(); showCalendar(false);
+    if (active() && !settings.calendarStep) endRun('reached the calendar step (calendar practice switched off)');
   }
 }
 function backToList() {
@@ -1323,11 +1482,12 @@ function fieldStatus() {
 }
 
 /* ------------------------------------------------------------------ sold-out pop-up (jquery-confirm look and behaviour) */
-function openPopup(cause) {
+function openPopup(cause, opt) {
   closePopup(true);
   var frag = byId('tpl-jconfirm').content.cloneNode(true);
   var root = frag.firstElementChild;
-  root.querySelector('.jconfirm-content > div').textContent = 'All appointments for this service are currently booked.';
+  root.querySelector('.jconfirm-content > div').textContent = opt && opt.text || 'All appointments for this service are currently booked.';
+  if (opt && opt.title) { var tc = root.querySelector('.jconfirm-title-c'); tc.style.display = ''; tc.querySelector('.jconfirm-title').textContent = opt.title; }
   D.body.appendChild(root);
   D.body.classList.add('jconfirm-no-scroll-1');
   var box = root.querySelector('.jconfirm-box'), bg = root.querySelector('.jconfirm-bg'), cont = root.querySelector('.jconfirm-box-container');
@@ -1358,19 +1518,253 @@ function closePopup(silent) {
   p.root.querySelector('.jconfirm-box-container').classList.remove('jconfirm-no-transition');
   p.box.classList.add('jconfirm-animation-scale'); p.root.querySelector('.jconfirm-bg').classList.add('jconfirm-bg-h');
   setTimeout(function () { p.root.remove(); }, 400);
-  if (active() && (p.cause === 'after-submit' || p.cause === 'late')) endRun(p.cause === 'after-submit' ? 'submitted after the simulated sell-out: sold out' : 'BOOK after the simulated sell-out: sold out');
+  if (active() && p.cause === 'book-error') { endRun('lost: Book answered "Error!" — the place had gone (sell-out setting)'); return; }
+  if (active() && (p.cause === 'after-submit' || p.cause === 'late')) endRun(p.cause === 'after-submit' ? 'submitted after the simulated sell-out: sold out, services list + pop-up (Dec 10 outcome)' : 'BOOK after the simulated sell-out: sold out');
 }
+
+/* ------------------------------------------------------------------ release dates (Europe/Rome, from the computer's real clock) */
+var ROME_FMT = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+var IT_MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+var EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function zoneParts(fmt, ms) {
+  var o = {}; fmt.formatToParts(new Date(ms)).forEach(function (p) { if (p.type !== 'literal') o[p.type] = Number(p.value); });
+  if (o.hour === 24) o.hour = 0; return o;
+}
+function romeWallToUtc(y, m, d, h, mi) { // the instant at which Rome's wall clock shows y-m-d h:mi (correct across DST changes)
+  var want = Date.UTC(y, m - 1, d, h, mi), t = want;
+  for (var i = 0; i < 4; i++) { var p = zoneParts(ROME_FMT, t), diff = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - want; if (!diff) break; t -= diff; }
+  return t;
+}
+function mkDay(y, m, d) { var t = new Date(Date.UTC(y, m - 1, d)); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; }
+function dayAdd(x, n) { return mkDay(x.y, x.m, x.d + n); }
+function dow(x) { return new Date(Date.UTC(x.y, x.m - 1, x.d)).getUTCDay(); } // 0 = Sunday
+function isWeekend(x) { var w = dow(x); return w === 0 || w === 6; }
+function dayKey(x) { return x.y * 10000 + x.m * 100 + x.d; }
+function dayIso(x) { return x.y + '-' + (x.m < 10 ? '0' : '') + x.m + '-' + (x.d < 10 ? '0' : '') + x.d; }
+function dayText(x) { return EN_DAYS[dow(x)] + ', ' + x.d + ' ' + EN_MONTHS[x.m - 1] + ' ' + x.y; }
+function zoneTime(ms, tz) {
+  try { return new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms)); } catch (e) { return ''; }
+}
+function releaseInfo(nowMs, override) {
+  var p = zoneParts(ROME_FMT, nowMs), today = { y: p.year, m: p.month, d: p.day };
+  var next = dayAdd(today, 1);                                  // the next 00:00 in Rome starts this date
+  var weekend = isWeekend(next), day = next;
+  while (isWeekend(day)) day = dayAdd(day, 1);                  // no release on Saturday or Sunday (Rome date)
+  var at = romeWallToUtc(day.y, day.m, day.d, 0, 0);
+  var target = dayAdd(day, RELEASE_AHEAD_DAYS), overridden = false;
+  var mo = /^(\d{4})-(\d{2})-(\d{2})$/.exec(override || '');
+  if (mo) { target = mkDay(+mo[1], +mo[2], +mo[3]); overridden = true; }
+  return { nowRome: today, romeDate: next, weekend: weekend, nextInstant: romeWallToUtc(next.y, next.m, next.d, 0, 0), releaseDay: day, releaseAt: at,
+    target: target, overridden: overridden, pacific: zoneTime(at, 'America/Los_Angeles'), local: zoneTime(at, undefined), nextPacific: zoneTime(romeWallToUtc(next.y, next.m, next.d, 0, 0), 'America/Los_Angeles') };
+}
+function releaseNote(ri) {
+  var pacTime = ri.nextPacific.replace(/^.*?, .*?, /, '');
+  return (ri.weekend ? 'No real release at ' + pacTime + ' Pacific today — it is the weekend in Rome. Next real release: ' + ri.pacific + ' Pacific (00:00 Rome). ' : '') +
+    "Today's release: " + dayText(ri.target) + ' — look for it in ' + EN_MONTHS[ri.target.m - 1] + ' ' + ri.target.y + ' ("' + IT_MONTHS[ri.target.m - 1] + ' ' + ri.target.y + '" on the page)' +
+    (ri.overridden ? ' (date set by hand)' : '') + (ri.weekend ? '' : '. Released at 00:00 Rome = ' + ri.pacific + ' Pacific') + '.';
+}
+
+/* ------------------------------------------------------------------ calendar page
+   From the real page (05_calendar_dec13 HTML + its inline script + calendar_dec13.har):
+   - bootstrap-datetimepicker month view, Italian labels, Monday first; markup, classes and the inline <style> are copied;
+   - one availability request per month shown (~0.27 s idle): listed days with free places are .availableDay (green, clickable),
+     listed days with 0 are .notAvailableDay (red, pointer-events:none), unlisted days stay "day disabled" (grey);
+   - right after it the page loads the bands of the month's FIRST configured day (~0.33 s) and marks that day active, without a click;
+   - bands are div.fascia (dot, "09:30 - 10:30", "(n)"); full bands are .notAvailableFascia (red, not clickable); a click adds .act;
+   - Book without .act: native alert in Italian; with .act: loader, POST InsertNewBooking, then redirect (success) or an "Error!" modal.
+   Assumed: the month and its days show at once on a click and get their colours when the reply arrives (how the widget works);
+   the first load; that clicking a green day loads its bands like the automatic load; the blue "Day selected" look; the time
+   Book's answer takes; the success page and the error text. */
+var BANDS = ['09:30 - 10:30', '11:00 - 12:00'];
+var NO_BAND_ALERT = 'Non è stata selezionata nessuna fascia! Si prega di selezionarne una e poi cliccare su PRENOTA.';
+var BOOK_ERROR_TEXT = 'The selected time slot is no longer available.'; // guess: the server's message was never seen
+var cal = null;
+function calActive() { return view === 'calendar' && cal && !cal.ended; }
+function monthIndex(x) { return x.y * 12 + (x.m - 1); }
+function monthOf(i) { return { y: Math.floor(i / 12), m: (i % 12) + 1, d: 1 }; }
+function soldNow() { return !!(cal && (cal.soldOut || (active() && run.sellOut != null && rel() >= run.sellOut))); }
+function dayState(x) { // server's view: 'green' | 'red' | 'none'
+  var k = dayKey(x), tk = dayKey(cal.target);
+  if (k === tk) return cal.soldOut ? 'red' : 'green';
+  if (k > tk || isWeekend(x) || k < dayKey(cal.today)) return 'none';
+  return 'red';                                               // every weekday from the release date up to the day before is fully booked
+}
+function bandPlaces(k) { return k === dayKey(cal.target) && !cal.soldOut ? cal.places : [0, 0]; }
+function firstConfigured(mi) {
+  var x = monthOf(mi);
+  for (var d = 1; d <= 31; d++) { var y = mkDay(x.y, x.m, d); if (y.m !== x.m) break; if (dayState(y) !== 'none') return y; }
+  return null;
+}
+function showCalendar(soldOut) {
+  leavePage(); resetCal(); showView('calendar');
+  var ri = active() && run.ri ? run.ri : releaseInfo(Date.now(), settings.targetDate), fp = settings.freePlaces;
+  function pl() { return fp === 'random' ? 1 + Math.floor(Math.random() * 3) : Number(fp); }
+  cal = { today: ri.releaseDay, target: ri.target, soldOut: !!soldOut, places: [pl(), pl()], view: null, loaded: null, reqTimer: null, slotTimer: null,
+    slotDay: null, picked: null, selSlot: null, ended: false, booked: false };
+  var open = settings.calOpen === 'target' ? monthIndex(cal.target) : monthIndex(cal.today);
+  cal.openMonth = open; cal.needed = monthIndex(cal.target) - open;
+  var tf = firstConfigured(monthIndex(cal.target));
+  cal.targetAuto = !!tf && dayKey(tf) === dayKey(cal.target);
+  if (active() && (settings.calendarStep || soldOut)) {
+    run.cal = { shownT: rel(), openMonth: open, needed: cal.needed, targetAuto: cal.targetAuto, navMean: Number(settings.delays.calNav) || 0, events: [], renders: [], soldOutVariant: !!soldOut,
+      target: dayIso(cal.target), opened: settings.calOpen, places: cal.places.slice(), bookT: null, answerT: null, bookResult: null, mailT: null, codeT: null, codeTries: 0, slotAtBook: null, noBandAlerts: 0 };
+  }
+  showMonth(open);
+}
+function resetCal() {
+  if (cal) { clearTimeout(cal.reqTimer); clearTimeout(cal.slotTimer); }
+  cal = null;
+  byId('pm-cal-body').innerHTML = ''; byId('pm-cal-slots').innerHTML = ''; byId('pm-cal-title').textContent = '';
+  byId('loader-facility').style.display = 'none';
+  byId('pm-cal-done').hidden = true;
+  byId('pm-otp').hidden = true; byId('pm-otp-invalid').style.display = 'none'; byId('pm-otp-done').hidden = true; byId('pm-otp-code').value = '';
+  byId('pm-otp-form').hidden = false;
+  hideMail();
+}
+function showMonth(mi) { // the widget shows the month at once; its colours come with the availability reply
+  var c = cal;
+  c.view = mi; c.loaded = null; c.slotDay = null; c.picked = null; c.selSlot = null;
+  clearTimeout(c.reqTimer); clearTimeout(c.slotTimer);
+  renderCal();
+  c.reqTimer = setTimeout(function () {
+    if (cal !== c || c.view !== mi) return;
+    if (soldNow()) c.soldOut = true;                          // the reply reflects the server at the time of the request
+    c.loaded = mi;
+    if (active() && run.cal) run.cal.renders.push(rel());
+    renderCal();
+    var f = firstConfigured(mi);
+    if (f) c.slotTimer = setTimeout(function () { if (cal !== c || c.view !== mi || c.slotDay) return; if (soldNow()) c.soldOut = true; c.slotDay = dayKey(f); c.auto = true; renderCal(); }, J('calSlots') * 1000);
+  }, J('calNav') * 1000);
+  pageTimers.push(c.reqTimer);
+}
+function calNav(dir) {
+  if (!calActive() || cal.booked) return;
+  if (active() && run.cal) run.cal.events.push({ kind: 'month', dir: dir, t: rel() });
+  showMonth(cal.view + dir);
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function renderCal() {
+  var c = cal; if (!c || c.view == null) return;
+  var first = monthOf(c.view);
+  byId('pm-cal-title').textContent = IT_MONTHS[first.m - 1] + ' ' + first.y;
+  var start = dayAdd(first, -((dow(first) + 6) % 7)), html = '';
+  var activeK = c.slotDay != null ? c.slotDay : null;
+  for (var r = 0; r < 6; r++) {
+    html += '<tr>';
+    for (var i = 0; i < 7; i++) {
+      var x = dayAdd(start, r * 7 + i), inMonth = x.m === first.m, k = dayKey(x);
+      var st = inMonth && c.loaded === c.view ? dayState(x) : 'none';
+      var cls = ['day'];
+      if (!inMonth) cls.push(x.m === (first.m % 12) + 1 ? 'new' : 'old');
+      if (isWeekend(x)) cls.push('weekend');
+      if (st === 'green') cls.push('availableDay'); else { cls.push('disabled'); if (st === 'red') cls.push('notAvailableDay'); }
+      if (inMonth && activeK === k) cls.push('active');
+      if (inMonth && c.picked === k && st === 'green') cls.push('pm-sel');
+      html += '<td data-action="selectDay" data-day="' + pad2(x.d) + '/' + pad2(x.m) + '/' + x.y + '" data-k="' + k + '" data-st="' + st + '" class="' + cls.join(' ') + '">' + x.d + '</td>';
+    }
+    html += '</tr>';
+  }
+  byId('pm-cal-body').innerHTML = html;
+  var sl = '';
+  if (c.slotDay != null) {
+    var pl = bandPlaces(c.slotDay);
+    BANDS.forEach(function (b, i) {
+      var full = !(pl[i] > 0);
+      sl += '<div class="fascia' + (full ? ' notAvailableFascia' : '') + (!full && c.selSlot === i ? ' act' : '') + '" data-slot="' + i + '"><div><div class="dot' + (full ? ' dotRed' : '') + '"></div><span>' + b + '</span><br><span>(' + pl[i] + ')</span></div></div>';
+    });
+  }
+  byId('pm-cal-slots').innerHTML = sl;
+}
+function keyToDay(k) { k = Number(k); return mkDay(Math.floor(k / 10000), Math.floor(k / 100) % 100, k % 100); }
+function calBodyClick(e) {
+  if (!calActive() || cal.booked) return;
+  var td = e.target.closest && e.target.closest('#pm-cal-body td');
+  if (!td) { // red days have pointer-events:none, so a click on one lands on the table behind it: find the cell under the pointer (for the results only)
+    [].forEach.call(byId('pm-cal-body').querySelectorAll('td'), function (c) { var b = c.getBoundingClientRect(); if (e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom) td = c; });
+    if (td && active() && run.cal && td.getAttribute('data-st') !== 'green') run.cal.events.push({ kind: 'dead', state: td.getAttribute('data-st'), day: dayIso(keyToDay(td.getAttribute('data-k'))), t: rel() });
+    return;
+  }
+  var st = td.getAttribute('data-st'), k = Number(td.getAttribute('data-k'));
+  if (st !== 'green') { if (active() && run.cal && td.className.indexOf('old') < 0 && td.className.indexOf('new') < 0) run.cal.events.push({ kind: 'dead', state: st, day: dayIso(keyToDay(k)), t: rel() }); return; }
+  if (active() && run.cal) run.cal.events.push({ kind: 'day', state: st, day: dayIso(keyToDay(k)), t: rel() });
+  cal.auto = false; cal.selSlot = null; cal.picked = k;
+  if (cal.slotDay !== k) { cal.slotDay = null; renderCal(); } else renderCal();
+  var c = cal, mi = c.view; clearTimeout(c.slotTimer);
+  c.slotTimer = setTimeout(function () { if (cal !== c || c.view !== mi) return; if (soldNow()) c.soldOut = true; c.slotDay = k; renderCal(); }, J('calSlots') * 1000); // assumed: same band request as the automatic one
+}
+function calSlotClick(el) {
+  if (!calActive() || cal.booked || el.classList.contains('notAvailableFascia')) return;
+  var i = Number(el.getAttribute('data-slot'));
+  if (active() && run.cal) run.cal.events.push({ kind: 'slot', slot: i, t: rel() });
+  cal.selSlot = i; renderCal();                                  // $(".fascia").removeClass("act"); $(this).addClass('act')
+}
+var forceBook = null; // tests only: 'ok' | 'error'
+function calBook() {
+  if (!calActive() || cal.booked) return;
+  if (cal.selSlot == null) {                                     // real: alert(...) and stop
+    if (active() && run.cal) { run.cal.events.push({ kind: 'bookNoBand', t: rel() }); run.cal.noBandAlerts++; }
+    safeAlert(NO_BAND_ALERT); return;
+  }
+  if (active() && run.cal) { run.cal.events.push({ kind: 'book', t: rel() }); run.cal.bookT = rel(); run.cal.slotAtBook = cal.selSlot; }
+  cal.booked = true;
+  byId('loader-facility').style.display = 'block'; setSpinner(true);
+  var c = cal, lost = forceBook ? forceBook === 'error' : (soldNow() || c.slotDay !== dayKey(c.target));
+  pageLater(J('calBook'), function () {
+    if (cal !== c) return;
+    byId('loader-facility').style.display = 'none'; setSpinner(false);
+    if (active() && run.cal) { run.cal.answerT = rel(); run.cal.bookResult = lost ? 'error' : 'ok'; }
+    if (lost) { errorModal(BOOK_ERROR_TEXT); return; }
+    if (settings.otpStep) { showOtp(); return; }
+    byId('pm-cal-done').hidden = false;
+    c.ended = true;
+    endRun('booked (practice): Book answered with success');
+  });
+}
+function errorModal(text) { // callModal("Error!", "<p>" + message + "</p>", { ok: redirect }) — jquery-confirm, type blue
+  openPopup('book-error', { title: 'Error!', text: text });
+}
+/* one-time code: a plain guess (never captured); real wording used where the saved form page has it */
+var mailCode = null, mailDelayForce = null;
+function showOtp() {
+  byId('pm-otp').hidden = false;
+  mailCode = String(100000 + Math.floor(Math.random() * 900000));
+  var n = 60, lab = byId('pm-otp-timer');
+  lab.textContent = n;
+  var iv = setInterval(function () { n--; lab.textContent = Math.max(0, n); if (n <= 0) { clearInterval(iv); byId('pm-otp-timer-label').style.display = 'none'; } }, 1000);
+  pageTimers.push(iv); byId('pm-otp-timer-label').style.display = 'block';
+  var wait = mailDelayForce != null ? mailDelayForce : 3 + 5 * Math.random();   // not halved
+  if (active() && run.cal) run.cal.mailWait = wait;
+  pageLater(wait, function () { if (active() && run.cal) run.cal.mailT = rel(); showMail(mailCode); });
+}
+function otpSubmit(e) {
+  e.preventDefault();
+  if (!cal || cal.ended || byId('pm-otp').hidden) return;
+  var v = byId('pm-otp-code').value.replace(/\s+/g, '');
+  if (mailCode && v === mailCode && (!run || !run.cal || run.cal.mailT != null)) {
+    if (active() && run.cal) run.cal.codeT = rel();
+    byId('pm-otp-invalid').style.display = 'none'; byId('pm-otp-form').hidden = true; byId('pm-otp-done').hidden = false; hideMail();
+    cal.ended = true;
+    endRun('booked (practice): day, slot and code confirmed');
+  } else {
+    if (active() && run.cal) run.cal.codeTries++;
+    byId('pm-otp-invalid').style.display = 'block'; byId('pm-otp-code').select();
+  }
+}
+function showMail(code) { var m = $s('mail'); $s('mailCode').textContent = code; m.hidden = false; m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); }
+function hideMail() { if ($s('mail')) $s('mail').hidden = true; }
 
 /* ------------------------------------------------------------------ run control */
 function startRun() {
   hardReset();
-  var sell = settings.sellOut === 'off' ? null : Number(settings.sellOut);
+  var sell = settings.sellOut === 'never' ? null : Number(settings.sellOut);
   run = {
     started: new Date().toISOString(), preset: settings.preset, presetName: settings.preset === 'custom' ? 'Custom' : PRESETS[settings.preset].name,
     delays: copy(settings.delays), jitter: settings.jitter, sellOut: sell, releaseIn: Number(settings.releaseIn),
     releaseAt: pnow() + Number(settings.releaseIn) * 1000,
     clicks: [], cancelled: [], popups: [], fieldT: {}, forwardClicks: [], forwardByKey: [], confirms: [], pageDowns: [], selMethod: {}, fileTooBig: 0, backToList: 0,
-    formVisibleT: null, turnstileT: null, reasonT: null, btT: null, passportT: null, ddlReadyT: null, postSentT: null, postEndT: null
+    formVisibleT: null, turnstileT: null, reasonT: null, btT: null, passportT: null, ddlReadyT: null, postSentT: null, postEndT: null,
+    typedEarly: [], cal: null, ri: releaseInfo(Date.now(), settings.targetDate)   // fixed for the whole run, even if the real Rome midnight passes during it
   };
   settings.collapsed = true; saveSettings();
   closeResults(); renderPanel();
@@ -1379,13 +1773,15 @@ function hardReset() {
   if (nav) { nav.timers.forEach(clearTimeout); nav = null; }
   setSpinner(false);
   clearPageTimers(); closePopup(true);
-  resetForm(); showView('services');
+  resetForm(); resetCal(); showView('services');
   run = null; try { clearAlert(); if (fake) fake.close(false); } catch (e) {}
 }
 function resetAll() { hardReset(); closeResults(); renderPanel(); }
 function endRun(outcome) {
   if (!active()) return;
   run.ended = true; run.outcome = outcome; run.endT = rel();
+  if (cal) cal.ended = true;
+  hideMail();
   clearAlert();
   var r = run;
   function compute() { try { lastResults = computeResults(r); } catch (e) { reportError(e); lastResults = { outcome: outcome + ' (results incomplete: ' + e.message + ')', fields: [], clicks: [], missing: [], empty: [], split: null, check: [], bars: [] }; } }
@@ -1424,6 +1820,9 @@ function computeResults(r) {
   R.turnstileT = r.turnstileT != null ? r2(r.turnstileT) : null;
   R.reasonReadyT = r.reasonT != null ? r2(r.reasonT) : null;
   R.ddlReadyT = r.ddlReadyT != null ? r2(r.ddlReadyT) : null;
+  R.btReadyT = r.btT != null ? r2(r.btT) : null; R.passportReadyT = r.passportT != null ? r2(r.passportT) : null;
+  R.arrivalMode = r.arrival ? r.arrival.mode : null;
+  R.lastList = r.ddlReadyT == null ? null : r.ddlReadyT === r.reasonT ? 'Reason for visit' : r.ddlReadyT === r.passportT ? 'Passport type' : 'Booking Type';
   R.fields = FIELDS.map(function (f) {
     var t = r.fieldT[f[0]];
     var filled = r.fieldsAtSubmit ? r.fieldsAtSubmit[f[0]] : null;
@@ -1453,8 +1852,64 @@ function computeResults(r) {
     R.split = { total: r2(total), server: r2(server), wasted: r2(wasted), human: r2(total - server - wasted) };
   } else R.split = null;
   scoreRun(r, R, ok);
+  calScore(r, R);
   return R;
 }
+function calGoal(needed, navMean, targetAuto) { // clicks: month arrows + the green day (unless the page already shows it) + band + Book
+  var n = Math.abs(needed), clicks = n + (targetAuto ? 0 : 1) + 2;
+  return r2(CAL_BASE + CAL_PER_CLICK * clicks + n * navMean);
+}
+function calScore(r, R) {
+  var c = r.cal;
+  R.cal = null; R.code = null;
+  if (!c) return;
+  var C = R.check;
+  function item(key, state, detail) { C.push({ key: key, label: CAL_LABELS[key][0], why: CAL_LABELS[key][1], state: state, detail: detail || '' }); }
+  var ev = c.events, months = ev.filter(function (e) { return e.kind === 'month'; });
+  var goal = calGoal(c.needed, c.navMean, c.targetAuto), time = c.bookT != null ? r2(c.bookT - c.shownT) : null;
+  R.cal = { time: time, goal: goal, needed: c.needed, targetAuto: c.targetAuto, opened: c.opened, target: c.target, monthClicks: months.length, soldOutVariant: c.soldOutVariant,
+    valid: time != null, places: c.places, slot: c.slotAtBook, bookResult: c.bookResult, answerT: c.answerT, noBandAlerts: c.noBandAlerts, bars: [] };
+  // bars: each click from the later of the previous click and the moment the month's colours (availability) arrived
+  var prev = c.shownT, mc = 0;
+  ev.forEach(function (e) {
+    var lastRender = c.renders.filter(function (t) { return t <= e.t + 1e-6; }).pop();
+    var from = e.kind === 'month' ? prev : Math.max(prev, lastRender != null ? lastRender : prev);
+    var v = Math.max(0, e.t - from), th, label;
+    if (e.kind === 'month') { mc++; th = THRESHOLDS.calMonth; label = 'Month click ' + mc + ' (' + (e.dir > 0 ? '>' : '<') + ')'; }
+    else if (e.kind === 'day') { th = THRESHOLDS.calDay; label = 'Green day click (' + e.day.slice(8) + '/' + e.day.slice(5, 7) + ')'; }
+    else if (e.kind === 'dead') { th = [0, 0]; label = 'Click on a ' + (e.state === 'red' ? 'red' : 'grey') + ' day (' + e.day.slice(8) + '/' + e.day.slice(5, 7) + ', does nothing)'; }
+    else if (e.kind === 'slot') { th = THRESHOLDS.calSlot; label = 'Band click (' + BANDS[e.slot] + ')'; }
+    else if (e.kind === 'bookNoBand') { th = [0, 0]; label = 'Book with no band (alert)'; }
+    else { th = THRESHOLDS.calBook; label = 'Book click'; }
+    R.cal.bars.push({ key: 'cal-' + e.kind, label: label, v: r2(v), colour: e.kind === 'dead' || e.kind === 'bookNoBand' ? 'red' : colour(v, th), note: '' });
+    prev = e.t;
+  });
+  if (c.mailT != null || (c.bookResult === 'ok' && settings.otpStep)) R.code = { mailT: c.mailT, time: c.codeT != null && c.mailT != null ? r2(c.codeT - c.mailT) : null, goal: CODE_GOAL, tries: c.codeTries, wait: c.mailWait != null ? r2(c.mailWait) : null };
+  if (c.soldOutVariant) {
+    ['straightMonth', 'rightDayFirst', 'firstSlot', 'bandBeforeBook'].forEach(function (k) { item(k, 'na', 'sold out: the calendar had no free day'); });
+    return;
+  }
+  var n = c.needed, dirOk = months.every(function (e) { return e.dir === Math.sign(n); });
+  if (!months.length && n === 0) item('straightMonth', 'ok', 'opened on the right month');
+  else if (months.length === Math.abs(n) && dirOk) item('straightMonth', 'ok', months.length + ' click(s) for ' + Math.abs(n) + ' month(s)');
+  else if (months.length < Math.abs(n) && dirOk) item('straightMonth', 'bad', 'did not reach the target month (' + months.length + ' of ' + Math.abs(n) + ' clicks)');
+  else item('straightMonth', 'bad', months.length + ' month clicks for ' + Math.abs(n) + ' month(s)' + (dirOk ? ' (overshoot)' : ' (clicked the wrong way)'));
+  var dayEv = ev.filter(function (e) { return e.kind === 'day' || e.kind === 'dead'; });
+  if (!dayEv.length) item('rightDayFirst', c.targetAuto && c.bookT != null ? 'ok' : 'na', c.targetAuto ? 'the page showed the green day by itself' : 'no day clicked');
+  else if (dayEv[0].kind === 'day') item('rightDayFirst', 'ok');
+  else { var reds = 0; for (var i = 0; i < dayEv.length && dayEv[i].kind !== 'day'; i++) reds++; item('rightDayFirst', 'bad', reds + ' click(s) on red or grey days first (they do nothing)'); }
+  if (c.slotAtBook == null) item('firstSlot', 'na', 'Book not pressed with a band');
+  else item('firstSlot', c.slotAtBook === 0 ? 'ok' : 'bad', c.slotAtBook === 0 ? '' : 'picked ' + BANDS[c.slotAtBook]);
+  if (c.noBandAlerts) item('bandBeforeBook', 'bad', 'Book pressed without a band ' + c.noBandAlerts + '× ("Non è stata selezionata nessuna fascia!")');
+  else if (c.bookT != null) item('bandBeforeBook', 'ok');
+  else item('bandBeforeBook', 'na', 'Book not pressed');
+}
+var CAL_LABELS = {
+  straightMonth: ['Went straight to the right month (no overshoot or back-clicks)', 'count the months before you click'],
+  rightDayFirst: ['Looked at the right day first', 'the green day, before any red one'],
+  firstSlot: ['Picked the first available slot', 'the top band is one click nearer'],
+  bandBeforeBook: ['Time band selected before Book', 'Book without a band only brings up an alert']
+};
 
 /* checklist + human-time bars */
 function colour(v, th) { return v == null ? 'none' : v <= th[0] + 1e-9 ? 'green' : v <= th[1] + 1e-9 ? 'yellow' : 'red'; }
@@ -1509,6 +1964,14 @@ function scoreRun(r, R, okClick) {
     else if (okc.how === 'mouse') item('enter', 'Submitted with the Enter key', eWhy, 'bad', 'OK clicked with the mouse; ' + fwdNote);
     else item('enter', 'Submitted with the Enter key', eWhy, 'na', 'Chrome\'s own dialog did not show the page how it was closed (no Enter key-up arrived), so probably a mouse click on OK; ' + fwdNote);
   } else item('enter', 'Submitted with the Enter key', eWhy, 'na', '');
+  // 8b. no typing into an empty list
+  var teWhy = 'a letter typed before the list has its options selects nothing';
+  if (vis == null) item('noTypeEarly', 'Did not type into a dropdown before it had loaded', teWhy, 'na', 'form not reached');
+  else if (r.typedEarly && r.typedEarly.length) {
+    var nm = { typeofbookingddl: 'Booking Type', ddls_0: 'Passport', ddls_1: 'Reason' }, seen = {};
+    r.typedEarly.forEach(function (x) { seen[nm[x.id]] = (seen[nm[x.id]] || 0) + 1; });
+    item('noTypeEarly', 'Did not type into a dropdown before it had loaded', teWhy, 'bad', Object.keys(seen).map(function (k) { return k + ' (' + seen[k] + ' key' + (seen[k] > 1 ? 's' : '') + ')'; }).join(', '));
+  } else item('noTypeEarly', 'Did not type into a dropdown before it had loaded', teWhy, 'ok');
   // 9. nothing empty
   var emp = fs ? FIELDS.filter(function (f) { return f[0] !== 'BookingNotes' && !fs[f[0]]; }).map(function (f) { return f[1] + ((r.postedZero || []).indexOf(f[1]) >= 0 ? ' (sent as 0 by the Enter path)' : ''); }) : null;
   if (!emp) item('noEmpty', 'Nothing left empty at submit', 'the page checks nothing for you', 'na', 'form not reached');
@@ -1536,9 +1999,11 @@ function scoreRun(r, R, okClick) {
     if (a == null || b == null) { bar(key, label, null, 'none', 'not done'); return; }
     var v = b - a; bar(key, label, v, colour(Math.max(0, v), th), v < 0 ? early : '');
   }
-  step('readyToType', 'Dropdowns ready → Booking Type', ready, ft.typeofbookingddl, THRESHOLDS.readyToType, '');
-  step('typeToPassport', 'Booking Type → Passport type', ft.typeofbookingddl, ft.ddls_0, THRESHOLDS.typeToPassport, 'chosen earlier');
-  step('passportToReason', 'Passport type → Reason for visit', ft.ddls_0, ft.ddls_1, THRESHOLDS.passportToReason, 'chosen during the dead time');
+  // each list: from the later of "its options arrived" and "the previous list chosen" to "chosen"
+  function later(a, b) { return a == null ? b : b == null ? a : Math.max(a, b); }
+  step('readyToType', 'Booking Type: options in → chosen', r.btT, ft.typeofbookingddl, THRESHOLDS.readyToType, '');
+  step('typeToPassport', 'Passport: options in / Booking Type done → chosen', r.passportT == null ? null : later(r.passportT, ft.typeofbookingddl), ft.ddls_0, THRESHOLDS.typeToPassport, 'chosen earlier');
+  step('passportToReason', 'Reason: options in / Passport done → chosen', r.reasonT == null ? null : later(r.reasonT, ft.ddls_0), ft.ddls_1, THRESHOLDS.passportToReason, 'chosen during the dead time');
   var trig = r.enterSubmit ? r.postSentT : okc ? okc.openT : (r.simulatedOk ? r.postSentT : null);
   var lastSet = null; FIELDS.forEach(function (f) { if (ft[f[0]] != null && (trig == null || ft[f[0]] <= trig + 1e-6)) lastSet = lastSet == null ? ft[f[0]] : Math.max(lastSet, ft[f[0]]); });
   step('lastToSubmit', 'Last field set → submit triggered', lastSet, trig, THRESHOLDS.lastToSubmit, '');
@@ -1549,7 +2014,7 @@ function scoreRun(r, R, okClick) {
   r.confirms.forEach(function (c, i) { if (!c.ok) { var nx = r.confirms[i + 1]; var end = nx ? nx.openT : (r.postSentT != null ? r.postSentT : c.closeT); lost += Math.max(0, end - c.openT); } });
   bar('cancelLost', 'Lost to a cancelled confirm dialog', lost, colour(lost, THRESHOLDS.cancelLost));
   R.bars = B;
-  var why = r.postSentT == null ? 'not submitted' : /End run now/.test(r.outcome || '') ? 'ended with "End run now" before the server answered' :
+  var why = r.postSentT == null ? 'not submitted' : (r.postEndT == null && /End run now/.test(r.outcome || '')) ? 'ended with "End run now" before the server answered' :
     (C.filter(function (c) { return c.key === 'noEmpty'; })[0] || {}).state === 'bad' ? 'fields empty at submit: ' + C.filter(function (c) { return c.key === 'noEmpty'; })[0].detail : '';
   R.valid = !why; R.invalidWhy = why;
   R.reactionLate = fc != null && fc > 0 ? r2(fc) : 0;
@@ -1567,6 +2032,7 @@ function addHistory(R) {
   h.push({ when: R.started, preset: R.preset, jitter: R.jitter, outcome: R.outcome, submitT: R.submitT, humanAfterReady: R.humanAfterReady,
     wasted: R.split ? R.split.wasted : r2(R.earlyCost + R.cancelledWaste), bookClicks: R.bookClicks, firstClickT: R.firstClickT,
     formVisibleT: R.formVisibleT, ddlReadyT: R.ddlReadyT, filledWhileLoading: R.filledWhileLoading, missing: R.missing.length, totalHuman: R.totalHuman, valid: !!R.valid, halved: !!R.halved,
+    calTime: R.cal ? R.cal.time : null, calGoal: R.cal ? R.cal.goal : null, codeTime: R.code ? R.code.time : null,
     check: (R.check || []).reduce(function (o, c) { o[c.key] = c.state === 'ok' ? true : c.state === 'bad' ? false : null; return o; }, {}) });
   if (h.length > 200) h = h.slice(-200);
   lsSet(HKEY, h);
@@ -1574,23 +2040,31 @@ function addHistory(R) {
 
 /* ------------------------------------------------------------------ trainer panel (shadow DOM, isolated from the replica's CSS) */
 var host = byId('pm-trainer'), S = host.attachShadow({ mode: 'open' });
-S.innerHTML = '<style>:host { all: initial; } * { box-sizing: border-box; } .panel { position: fixed; right: 10px; bottom: 10px; z-index: 2147483600; width: 330px; max-height: calc(100vh - 20px); overflow: auto; background: rgba(24, 24, 27, .96); color: #eee; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; border: 2px solid #ffd400; } .panel.collapsed { width: auto; } .panel.collapsed .body { display: none; } .bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px; } .tag { background: #ffd400; color: #111; font-weight: 700; font-size: 10px; padding: 1px 6px; border-radius: 6px; letter-spacing: .04em; } .clock { font: 600 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; min-width: 92px; } .state { color: #aaa; font-size: 11px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid transparent; flex: none; } .spin.on { border-color: #8ab4f8; border-top-color: transparent; animation: rot .8s linear infinite; } @keyframes rot { to { transform: rotate(360deg); } } button, select, input { font: inherit; color: #111; } button { background: #e9e9ea; border: 1px solid #999; border-radius: 5px; padding: 3px 8px; cursor: pointer; } button.primary { background: #ffd400; border-color: #c9a800; font-weight: 600; } button:disabled { opacity: .6; cursor: default; } .tog { margin-left: auto; background: transparent; color: #ddd; border-color: #555; padding: 1px 6px; font-size: 11px; } .body { padding: 0 10px 10px; } .row { display: flex; gap: 6px; margin: 4px 0 8px; flex-wrap: wrap; } .row.end { justify-content: flex-end; margin-top: 14px; } .grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; margin-bottom: 4px; } .grid.adv { grid-template-columns: 1fr 70px; margin-top: 6px; } .grid.adv input { width: 70px; } label.chk { display: block; margin: 3px 0; } details { margin: 6px 0; border-top: 1px solid #444; padding-top: 5px; } summary { cursor: pointer; color: #ffd400; } .status { color: #bbb; margin: 8px 0 4px; font-size: 11px; } .last .big { display: flex; justify-content: space-between; align-items: baseline; } .last .big b { font-size: 16px; color: #fff; } .small { color: #aaa; font-size: 11px; } a { color: #8ab4f8; } .hint { color: #888; font-size: 10px; margin-top: 6px; } .tips ol { padding-left: 18px; margin: 6px 0; } .tips li { margin-bottom: 5px; } table.hist { width: 100%; border-collapse: collapse; font-size: 10.5px; margin: 4px 0; } table.hist td, table.hist th { padding: 2px 3px; border-bottom: 1px solid #3a3a3a; text-align: left; } .ovl { position: fixed; inset: 0; z-index: 2147483640; background: rgba(0,0,0,.45); display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 30px 10px; } .ovl[hidden] { display: none; } .card { background: #fff; color: #222; width: 760px; max-width: 100%; border-radius: 10px; border: 3px solid #ffd400; padding: 18px 22px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,.4); } .card .head { display: flex; justify-content: space-between; align-items: baseline; } .card h2 { margin: 0; font-size: 20px; } .card h3 { margin: 16px 0 6px; font-size: 14px; } .card .small { color: #666; } .outcome { margin: 4px 0 10px; font-weight: 600; } .bigs { display: flex; gap: 12px; } .big.hero { flex: 1; background: #fff8cc; border: 1px solid #e6c700; border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; } .big.hero span { font-size: 12px; color: #555; } .big.hero b { font-size: 30px; line-height: 1.15; } .big.hero em { font-size: 11px; color: #777; font-style: normal; } ul.warn { background: #fff1f0; border: 1px solid #f3b7b2; border-radius: 6px; padding: 8px 8px 8px 26px; margin: 12px 0; } ul.warn li { margin: 2px 0; } .good { color: #1a7f37; font-weight: 600; } .bad { color: #c4262f; } .split { display: flex; height: 26px; border-radius: 5px; overflow: hidden; margin: 12px 0 2px; font-size: 11px; color: #fff; font-weight: 600; } .split div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; min-width: 2px; } .s-server { background: #6b7280; } .s-human { background: #0E5BC0; } .s-waste { background: #c4262f; } table.kv, table.tab { width: 100%; border-collapse: collapse; } table.kv td, table.tab td, table.tab th { padding: 3px 6px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; } table.kv td:last-child { font-variant-numeric: tabular-nums; } table.tab th { background: #f4f4f4; font-weight: 600; } .card button { font-size: 13px; padding: 5px 12px; } .alert { margin: 6px 8px 8px; padding: 8px 10px; background: #c4262f; color: #fff; border-radius: 7px; font-size: 12.5px; font-weight: 600; line-height: 1.35; } .alert[hidden], .busy[hidden] { display: none; } .alert .row { margin: 6px 0 0; } .alert.flash { animation: flash .5s ease-in-out 3; } @keyframes flash { 50% { background: #ff6b6b; } } .busy { margin: 0 8px 6px; color: #8ab4f8; font-size: 11.5px; } .panel.collapsed .alert, .panel.collapsed .busy { width: 300px; } .fdlg-ovl { position: fixed; inset: 0; z-index: 2147483647; background: rgba(0,0,0,.18); display: flex; justify-content: center; align-items: flex-start; } .fdlg { margin-top: 14px; width: 448px; background: #fff; color: #1f1f1f; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.3); padding: 20px 24px 18px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; } .fdlg-h { font-size: 15px; font-weight: 600; margin-bottom: 10px; } .fdlg-m { white-space: pre-wrap; } .fdlg-note { color: #b26a00; font-size: 11px; margin-top: 10px; } .fdlg-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; } .fdlg-b button { border-radius: 16px; padding: 6px 16px; border: 1px solid #c7c7c7; background: #fff; font-size: 13px; } .fdlg-b .fdlg-ok { background: #0b57d0; color: #fff; border-color: #0b57d0; } .fdlg-b button:focus { outline: 2px solid #0b57d0; outline-offset: 2px; } ul.check { list-style: none; margin: 4px 0 6px; padding: 0; } ul.check li { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; border-bottom: 1px solid #f0f0f0; } .ic { width: 18px; height: 18px; flex: none; margin-top: 1px; } .ck-t b { font-weight: 600; } .ck-t small { color: #777; font-size: 11.5px; } .ck-d { font-size: 12px; color: #444; } li.ck-bad .ck-d { color: #c4262f; font-weight: 600; } li.ck-na .ck-t b { color: #666; } .bars { margin: 4px 0 8px; } .br { display: grid; grid-template-columns: 245px 1fr 62px; align-items: center; gap: 8px; padding: 2px 0; } .br-l { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .br-t { position: relative; height: 14px; background: #f1f3f4; border-radius: 3px; overflow: hidden; } .br-f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; } .br-clip { position: absolute; right: 2px; top: -2px; color: #fff; font-size: 12px; } .c-green { background: #2da44e; } .c-yellow { background: #e3b200; } .c-red { background: #d1242f; } .c-none { background: transparent; } .br-v { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; font-size: 12.5px; } .br-n { grid-column: 2 / 4; font-size: 11px; color: #777; margin-top: -2px; } .headline { margin: 12px 0 4px; padding: 10px 16px; border: 3px solid #e6c700; border-radius: 10px; background: #fff8cc; display: flex; flex-direction: column; } .headline span { font-size: 13px; color: #444; font-weight: 600; } .headline b { font-size: 40px; line-height: 1.1; } .headline em { font-style: normal; font-size: 11.5px; color: #666; } .headline.flash { animation: hflash .5s ease-in-out 3; } @keyframes hflash { 50% { border-color: #d1242f; background: #ffe08a; } } @media (prefers-reduced-motion: reduce) { .headline.flash { animation: hsoft 1.2s ease-out 1; } } @keyframes hsoft { 0% { background: #ffe9a8; } 100% { background: #fff8cc; } } h3.details { border-top: 2px solid #eee; padding-top: 12px; margin-top: 18px; } .br-scale { font-size: 10px; color: #999; padding: 0; } .br-scale .sc { display: flex; justify-content: space-between; } .br-scale i { font-style: normal; } .hl-row { display: flex; align-items: center; gap: 14px; } .headline b#r-head { font-size: 44px; line-height: 1.1; } .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 56px; line-height: 1; font-style: normal; font-weight: normal; } .emo.sm { font-size: 15px; vertical-align: -2px; } .goal { font-size: 11.5px; color: #555; align-self: flex-end; margin-bottom: 6px; } .goal .invalid { color: #b91c1c; font-weight: 600; } .landed { margin-top: 6px; font-size: 11px; color: #888; } .landed #r-submit { font-weight: 400; } .headline .emo { font-size: 56px; color: inherit; font-weight: normal; } .headline .emo.sm, .card .emo.sm { font-size: 15px; } .headline .goal { font-size: 11.5px; color: #555; font-weight: 400; } .headline .goal .invalid { font-size: 11.5px; color: #b91c1c; font-weight: 600; } .headline .landed span { font-size: 11px; color: #888; font-weight: 400; } ul.check li { position: relative; } .ck-t { flex: 1; } .ck-i { flex: none; width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 1.5px solid #c4262f; background: #fff; color: #c4262f; font: italic 700 12px/1 Georgia, "Times New Roman", serif; cursor: help; margin-left: 6px; } .ck-i:hover, .ck-i:focus { background: #c4262f; color: #fff; outline: none; } .tip { position: fixed; z-index: 2147483646; background: #1f2328; color: #fff; padding: 9px 12px; border-radius: 7px; box-shadow: 0 6px 22px rgba(0,0,0,.35); font: 12.5px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; } .tip[hidden] { display: none; } .headline b#r-head, .headline .emo { white-space: nowrap; flex: none; } label.halve { margin: 2px 0 8px; font-size: 12.5px; color: #fff; } label.halve.off { color: #888; } p.halved { margin: -4px 0 8px; font-size: 12px; color: #8a5a00; background: #fff3d6; border: 1px solid #f0d28c; border-radius: 5px; padding: 4px 8px; } </style>' +
+S.innerHTML = '<style>:host { all: initial; } * { box-sizing: border-box; } .panel { position: fixed; right: 10px; bottom: 10px; z-index: 2147483600; width: 330px; max-height: calc(100vh - 20px); overflow: auto; background: rgba(24, 24, 27, .96); color: #eee; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; border: 2px solid #ffd400; } .panel.collapsed { width: auto; } .panel.collapsed .body { display: none; } .bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px; } .tag { background: #ffd400; color: #111; font-weight: 700; font-size: 10px; padding: 1px 6px; border-radius: 6px; letter-spacing: .04em; } .clock { font: 600 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; min-width: 92px; } .state { color: #aaa; font-size: 11px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid transparent; flex: none; } .spin.on { border-color: #8ab4f8; border-top-color: transparent; animation: rot .8s linear infinite; } @keyframes rot { to { transform: rotate(360deg); } } button, select, input { font: inherit; color: #111; } button { background: #e9e9ea; border: 1px solid #999; border-radius: 5px; padding: 3px 8px; cursor: pointer; } button.primary { background: #ffd400; border-color: #c9a800; font-weight: 600; } button:disabled { opacity: .6; cursor: default; } .tog { margin-left: auto; background: transparent; color: #ddd; border-color: #555; padding: 1px 6px; font-size: 11px; } .body { padding: 0 10px 10px; } .row { display: flex; gap: 6px; margin: 4px 0 8px; flex-wrap: wrap; } .row.end { justify-content: flex-end; margin-top: 14px; } .grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; margin-bottom: 4px; } .grid.adv { grid-template-columns: 1fr 70px; margin-top: 6px; } .grid.adv input { width: 70px; } label.chk { display: block; margin: 3px 0; } details { margin: 6px 0; border-top: 1px solid #444; padding-top: 5px; } summary { cursor: pointer; color: #ffd400; } .status { color: #bbb; margin: 8px 0 4px; font-size: 11px; } .last .big { display: flex; justify-content: space-between; align-items: baseline; } .last .big b { font-size: 16px; color: #fff; } .small { color: #aaa; font-size: 11px; } a { color: #8ab4f8; } .hint { color: #888; font-size: 10px; margin-top: 6px; } .tips ol { padding-left: 18px; margin: 6px 0; } .tips li { margin-bottom: 5px; } table.hist { width: 100%; border-collapse: collapse; font-size: 10.5px; margin: 4px 0; } table.hist td, table.hist th { padding: 2px 3px; border-bottom: 1px solid #3a3a3a; text-align: left; } .ovl { position: fixed; inset: 0; z-index: 2147483640; background: rgba(0,0,0,.45); display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 30px 10px; } .ovl[hidden] { display: none; } .card { background: #fff; color: #222; width: 760px; max-width: 100%; border-radius: 10px; border: 3px solid #ffd400; padding: 18px 22px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,.4); } .card .head { display: flex; justify-content: space-between; align-items: baseline; } .card h2 { margin: 0; font-size: 20px; } .card h3 { margin: 16px 0 6px; font-size: 14px; } .card .small { color: #666; } .outcome { margin: 4px 0 10px; font-weight: 600; } .bigs { display: flex; gap: 12px; } .big.hero { flex: 1; background: #fff8cc; border: 1px solid #e6c700; border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; } .big.hero span { font-size: 12px; color: #555; } .big.hero b { font-size: 30px; line-height: 1.15; } .big.hero em { font-size: 11px; color: #777; font-style: normal; } ul.warn { background: #fff1f0; border: 1px solid #f3b7b2; border-radius: 6px; padding: 8px 8px 8px 26px; margin: 12px 0; } ul.warn li { margin: 2px 0; } .good { color: #1a7f37; font-weight: 600; } .bad { color: #c4262f; } .split { display: flex; height: 26px; border-radius: 5px; overflow: hidden; margin: 12px 0 2px; font-size: 11px; color: #fff; font-weight: 600; } .split div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; min-width: 2px; } .s-server { background: #6b7280; } .s-human { background: #0E5BC0; } .s-waste { background: #c4262f; } table.kv, table.tab { width: 100%; border-collapse: collapse; } table.kv td, table.tab td, table.tab th { padding: 3px 6px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; } table.kv td:last-child { font-variant-numeric: tabular-nums; } table.tab th { background: #f4f4f4; font-weight: 600; } .card button { font-size: 13px; padding: 5px 12px; } .alert { margin: 6px 8px 8px; padding: 8px 10px; background: #c4262f; color: #fff; border-radius: 7px; font-size: 12.5px; font-weight: 600; line-height: 1.35; } .alert[hidden], .busy[hidden] { display: none; } .alert .row { margin: 6px 0 0; } .alert.flash { animation: flash .5s ease-in-out 3; } @keyframes flash { 50% { background: #ff6b6b; } } .busy { margin: 0 8px 6px; color: #8ab4f8; font-size: 11.5px; } .panel.collapsed .alert, .panel.collapsed .busy { width: 300px; } .fdlg-ovl { position: fixed; inset: 0; z-index: 2147483647; background: rgba(0,0,0,.18); display: flex; justify-content: center; align-items: flex-start; } .fdlg { margin-top: 14px; width: 448px; background: #fff; color: #1f1f1f; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.3); padding: 20px 24px 18px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; } .fdlg-h { font-size: 15px; font-weight: 600; margin-bottom: 10px; } .fdlg-m { white-space: pre-wrap; } .fdlg-note { color: #b26a00; font-size: 11px; margin-top: 10px; } .fdlg-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; } .fdlg-b button { border-radius: 16px; padding: 6px 16px; border: 1px solid #c7c7c7; background: #fff; font-size: 13px; } .fdlg-b .fdlg-ok { background: #0b57d0; color: #fff; border-color: #0b57d0; } .fdlg-b button:focus { outline: 2px solid #0b57d0; outline-offset: 2px; } ul.check { list-style: none; margin: 4px 0 6px; padding: 0; } ul.check li { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; border-bottom: 1px solid #f0f0f0; } .ic { width: 18px; height: 18px; flex: none; margin-top: 1px; } .ck-t b { font-weight: 600; } .ck-t small { color: #777; font-size: 11.5px; } .ck-d { font-size: 12px; color: #444; } li.ck-bad .ck-d { color: #c4262f; font-weight: 600; } li.ck-na .ck-t b { color: #666; } .bars { margin: 4px 0 8px; } .br { display: grid; grid-template-columns: 245px 1fr 62px; align-items: center; gap: 8px; padding: 2px 0; } .br-l { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .br-t { position: relative; height: 14px; background: #f1f3f4; border-radius: 3px; overflow: hidden; } .br-f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; } .br-clip { position: absolute; right: 2px; top: -2px; color: #fff; font-size: 12px; } .c-green { background: #2da44e; } .c-yellow { background: #e3b200; } .c-red { background: #d1242f; } .c-none { background: transparent; } .br-v { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; font-size: 12.5px; } .br-n { grid-column: 2 / 4; font-size: 11px; color: #777; margin-top: -2px; } .headline { margin: 12px 0 4px; padding: 10px 16px; border: 3px solid #e6c700; border-radius: 10px; background: #fff8cc; display: flex; flex-direction: column; } .headline span { font-size: 13px; color: #444; font-weight: 600; } .headline b { font-size: 40px; line-height: 1.1; } .headline em { font-style: normal; font-size: 11.5px; color: #666; } .headline.flash { animation: hflash .5s ease-in-out 3; } @keyframes hflash { 50% { border-color: #d1242f; background: #ffe08a; } } @media (prefers-reduced-motion: reduce) { .headline.flash { animation: hsoft 1.2s ease-out 1; } } @keyframes hsoft { 0% { background: #ffe9a8; } 100% { background: #fff8cc; } } h3.details { border-top: 2px solid #eee; padding-top: 12px; margin-top: 18px; } .br-scale { font-size: 10px; color: #999; padding: 0; } .br-scale .sc { display: flex; justify-content: space-between; } .br-scale i { font-style: normal; } .hl-row { display: flex; align-items: center; gap: 14px; } .headline b#r-head { font-size: 44px; line-height: 1.1; } .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 56px; line-height: 1; font-style: normal; font-weight: normal; } .emo.sm { font-size: 15px; vertical-align: -2px; } .goal { font-size: 11.5px; color: #555; align-self: flex-end; margin-bottom: 6px; } .goal .invalid { color: #b91c1c; font-weight: 600; } .landed { margin-top: 6px; font-size: 11px; color: #888; } .landed #r-submit { font-weight: 400; } .headline .emo { font-size: 56px; color: inherit; font-weight: normal; } .headline .emo.sm, .card .emo.sm { font-size: 15px; } .headline .goal { font-size: 11.5px; color: #555; font-weight: 400; } .headline .goal .invalid { font-size: 11.5px; color: #b91c1c; font-weight: 600; } .headline .landed span { font-size: 11px; color: #888; font-weight: 400; } ul.check li { position: relative; } .ck-t { flex: 1; } .ck-i { flex: none; width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 1.5px solid #c4262f; background: #fff; color: #c4262f; font: italic 700 12px/1 Georgia, "Times New Roman", serif; cursor: help; margin-left: 6px; } .ck-i:hover, .ck-i:focus { background: #c4262f; color: #fff; outline: none; } .tip { position: fixed; z-index: 2147483646; background: #1f2328; color: #fff; padding: 9px 12px; border-radius: 7px; box-shadow: 0 6px 22px rgba(0,0,0,.35); font: 12.5px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; } .tip[hidden] { display: none; } .headline b#r-head, .headline .emo { white-space: nowrap; flex: none; } label.halve { margin: 2px 0 8px; font-size: 12.5px; color: #fff; } label.halve.off { color: #888; } p.halved { margin: -4px 0 8px; font-size: 12px; color: #8a5a00; background: #fff3d6; border: 1px solid #f0d28c; border-radius: 5px; padding: 4px 8px; } .headline.sub { border-width: 2px; border-color: #c9ccd1; background: #f6f7f9; padding: 8px 14px; } .headline.sub b.hv { font-size: 30px; white-space: nowrap; flex: none; } .headline .emo.sm2 { font-size: 32px; white-space: nowrap; flex: none; } .mail { margin: 0 8px 8px; padding: 8px 10px; border-radius: 8px; background: #0b3d1e; border: 2px solid #34d058; color: #e6ffed; } .mail[hidden] { display: none; } .mail-h { font-weight: 700; font-size: 13px; } .mail-c { font: 700 28px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; color: #fff; user-select: all; } .mail.flash { animation: hflash .5s ease-in-out 3; } .rel { margin: 6px 0; padding: 6px 8px; border-radius: 6px; background: #2b2b30; color: #f1f1f1; font-size: 11.5px; } .grid.adv2 { grid-template-columns: 1fr auto; margin-top: 8px; } .grid.adv2 select, .grid.adv2 input { max-width: 150px; } </style>' +
  '<div class="panel" id="panel">' +
  ' <div class="bar"><span class="tag">PRACTICE</span><span class="clock" id="clock">—</span><span class="spin" id="spin" title="loading (like the browser tab spinner)"></span>' +
  '  <span class="state" id="state"></span><button class="tog" id="tog" title="show/hide trainer panel"></button></div>' +
  ' <div class="alert" id="alertBox" hidden><div id="alertText"></div><div class="row"><button id="simOk" class="primary" hidden>Simulate OK</button><button id="alertClose">Dismiss</button></div></div>' +
  ' <div class="busy" id="busy" hidden></div>' +
+ ' <div class="mail" id="mail" hidden><div class="mail-h">E-mail arrived: 6-digit code</div><div class="mail-c" id="mailCode"></div><div class="small">simulated mailbox — nothing is sent anywhere</div></div>' +
  ' <div class="body" id="body">' +
  '  <div class="row"><button id="start" class="primary">Start run</button><button id="restart" title="Shortcut: Esc then R">Restart</button><button id="reset">Reset</button><button id="endNow" title="Stop the run here and show the results">End run now / show results</button></div>' +
  '  <label class="chk halve" id="halveLbl"><input type="checkbox" id="halve"> <b>Halve server waits (faster practice)</b></label>' +
  '  <div class="grid">' +
  '   <label>Release in</label><select id="releaseIn">' + RELEASE_OPTIONS.map(function (n) { return '<option value="' + n + '">' + n + ' s</option>'; }).join('') + '</select>' +
  '   <label>Delays</label><select id="preset"><option value="recorded">As recorded Dec 10</option><option value="half">Half of recorded</option><option value="instant">Instant (drill input only)</option><option value="custom">Custom</option></select>' +
- '   <label>Sell-out</label><select id="sellOut"><option value="off">off / unknown</option><option value="30">30 s after release</option><option value="45">45 s after release</option><option value="60">60 s after release</option><option value="75">75 s after release</option></select>' +
+ '   <label>Places run out at</label><select id="sellOut"><option value="never">never</option><option value="30">30 s after release</option><option value="40">40 s after release</option><option value="50">50 s after release</option><option value="60">60 s after release</option><option value="75">75 s after release</option></select>' +
+ '   <label>Calendar opens on</label><select id="calOpen"><option value="current">current month</option><option value="target">target month</option></select>' +
  '  </div>' +
  '  <label class="chk"><input type="checkbox" id="jitter"> ±15 % random jitter</label>' +
  '  <label class="chk"><input type="checkbox" id="showClock"> show simulated clock</label>' +
- '  <details id="adv"><summary>Advanced: delays (seconds)</summary><div class="grid adv" id="advGrid"></div></details>' +
+ '  <div class="rel" id="relInfo"></div>' +
+ '  <details id="adv"><summary>Advanced: delays (seconds) and more</summary><div class="grid adv" id="advGrid"></div>' +
+ '   <div class="grid adv2"><label for="arrival">Dropdown arrival</label><select id="arrival"><option value="random">random order each run</option><option value="recorded">as recorded Dec 10 (Reason first)</option></select>' +
+ '   <label for="freePlaces">Free places per band on the released day</label><select id="freePlaces"><option value="random">random 1–3</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>' +
+ '   <label for="targetDate">Released day (override)</label><input type="date" id="targetDate"></div>' +
+ '   <label class="chk"><input type="checkbox" id="calendarStep"> continue to the calendar after a successful submit</label>' +
+ '   <label class="chk"><input type="checkbox" id="otpStep"> add a one-time-code step after Book (unconfirmed: the captured page has none)</label></details>' +
  '  <div class="status" id="status"></div>' +
  '  <div class="last" id="last"></div>' +
  '  <details id="hist"><summary>History (best and last five)</summary><div id="histBody"></div><button id="clearHist">Clear history</button></details>' +
@@ -1598,13 +2072,16 @@ S.innerHTML = '<style>:host { all: initial; } * { box-sizing: border-box; } .pan
  '   <ol>' +
  '   <li><b>One BOOK click at 3:00:00, then hands off.</b> For about 12 s nothing on the page changes (only the tab spinner turns). Do not click anything: an extra BOOK click throws the wait away and starts it again from zero.</li>' +
  '   <li><b>Not too early.</b> Before 3:00:00 you get "All appointments… booked". Enter does not close it: click OK.</li>' +
- '   <li><b>Dead time</b> (form shown, dropdowns empty for ~11 s; focus is nowhere). The Cloudflare box turns from "Verifying…" to "Success!" by itself: do not click it. Click <b>Choose File</b>, pick the PDF; <b>Tab Tab</b> (Notes, Privacy box), <b>Space</b> ticks it; click the <b>address</b> box and type it. When Reason for visit fills (~6 s): <b>Shift+Tab</b>, type <b>T O</b> quickly (Tourism). Then <b>Shift+Tab Shift+Tab</b> to park on Booking Type (from the address box: Shift+Tab ×3).</li>' +
- '   <li><b>When the block below jumps away</b> (Booking Type has its option): press <b>I</b> (Individual booking). The block comes back with your entries, file included. <b>Tab, O</b> (Ordinary). <b>Tab, T O</b> (Tourism) if not done yet. Use letters, not arrow keys or Space (on a Mac they open the list), and do not click the selects.</li>' +
+ '   <li><b>Dead time</b> (form shown, lists empty for ~11 s; focus is nowhere). The Cloudflare box turns from "Verifying…" to "Success!" by itself: do not click it. Click <b>Choose File</b>, pick the PDF; <b>Tab Tab</b> (Notes, Privacy box), <b>Space</b> ticks it; click the <b>address</b> box and type it. Then <b>Shift+Tab ×3</b> to park on Booking Type.</li>' +
+ '   <li><b>The three lists load separately, once each, in any order</b> (the real page asks for all three at the same moment and nothing reloads when you choose). On Dec 10 Reason came 5 s before the others; on Dec 13 it came last. A letter typed into a list that is still empty does nothing. Booking Type arriving is easy to see: the block below jumps away. Press <b>I</b>; the block comes back with your entries. <b>Tab, O</b> — check the box shows "Ordinary". <b>Tab, T O</b> — check it shows "Tourism". If a box is still blank its list has not arrived: type the letters again when it has. Use letters, not arrows or Space (on a Mac they open the list), and do not click the selects.</li>' +
  '   <li><b>Submit:</b> press <b>Tab</b> until FORWARD is highlighted (from Reason 7 presses here: address, file, Notes, Privacy box, Privacy Policy link, Back to List, FORWARD; on a Mac the link can be skipped, and the live Cloudflare box may add one), then <b>Enter</b>, then <b>Enter</b> again on the confirm dialog (OK is the default). Scrolling down and clicking FORWARD, then Enter, also works.</li>' +
  '   <li><b>Before a live attempt</b>, untick "Halve server waits" and do a few full-length runs: the real dead time before the dropdowns load is about twice as long, and the waits feel different.</li>' +
  '   <li><b>Do not park the mouse on FORWARD during the wait.</b> When the Booking Type option arrives, the lower block hides and FORWARD jumps up about 220–280 px; when you press I it comes back, but only to the same spot if the page did not have to scroll when it got shorter. On the saved page at 1870×1172 it came back 35 px lower and half below the window edge. Move the mouse to FORWARD after choosing Reason, or Tab to it.</li>' +
  '   <li><b>Do not press Enter in the address box.</b> The real page then sends the form at once, without its step that copies Passport type and Reason into the fields actually sent: both go as 0 (checked on the saved page script). With Privacy unticked Chrome blocks it instead.</li>' +
  '   <li>The page checks nothing for you: it will send even with empty fields.</li>' +
+ '   <li><b>Release days are Sunday–Thursday at 3:00 pm Pacific</b> (00:00 in Rome, Monday–Friday Rome time; 4 pm Pacific for a few weeks around March and early November, when only one side has changed the clocks). Each release adds the single day 16 weeks (112 days) ahead. No release on Friday or Saturday afternoon Pacific. The panel shows which day and month to look for.</li>' +
+ '   <li><b>On the calendar</b> (it may open on the current month): click <b>&gt;</b> as many times as needed (each month shows at once; its colours come ~0.3 s later). The page lists the (0) bands of the month\'s first red day by itself: ignore them. Click the <b>green</b> day, then the <b>first band</b> (09:30 - 10:30; it turns blue), then <b>Book</b>. Book without a band only brings up an Italian alert. There is no code step on the captured page.</li>' +
+ '   <li>If places run out after you submit, the real site either sends you back to the services list with the sold-out pop-up (Dec 10) or shows the calendar with every day red and both bands (0) (Dec 13). If they run out while you are on the calendar, the page does not change by itself; Book then answers "Error!".</li>' +
 '   </ol></div></details>' +
  '  <div class="hint">Restart: Esc then R · all data stays on this computer</div>' +
  ' </div>' +
@@ -1630,6 +2107,10 @@ function renderPanel() {
   $s('halveLbl').classList.toggle('off', settings.preset === 'instant' || settings.preset === 'custom');
   $s('halveLbl').title = settings.preset === 'instant' || settings.preset === 'custom' ? 'Delays are set to ' + (settings.preset === 'instant' ? 'Instant' : 'Custom') + '; tick to switch to Half of recorded' : '';
   $s('sellOut').value = String(settings.sellOut);
+  $s('calOpen').value = settings.calOpen; $s('arrival').value = settings.arrival; $s('freePlaces').value = String(settings.freePlaces);
+  if (S.activeElement !== $s('targetDate')) $s('targetDate').value = settings.targetDate || '';
+  $s('calendarStep').checked = !!settings.calendarStep; $s('otpStep').checked = !!settings.otpStep;
+  renderRelease();
   $s('jitter').checked = !!settings.jitter;
   $s('showClock').checked = !!settings.showClock;
   $s('clock').style.display = settings.showClock ? '' : 'none';
@@ -1640,10 +2121,17 @@ function renderPanel() {
   renderHistory();
   tick();
 }
+var relShown = '';
+function renderRelease() {
+  var t;
+  try { t = releaseNote(releaseInfo(Date.now(), settings.targetDate)); } catch (e) { t = 'Release date could not be worked out on this computer (' + e.message + ').'; }
+  if (t !== relShown) { relShown = t; $s('relInfo').textContent = t; }
+}
 function lastSummary(R) {
   var f = faceFor(R.humanAfterReady, R.valid), band = R.humanAfterReady != null ? headBand(R.humanAfterReady) : null;
   return '<div class="big"><span>Your time after dropdowns ready</span><b><span class="emo sm" role="img" aria-label="' + esc(f.meaning) + '" title="' + esc(f.meaning) + '">' + f.emoji + '</span> ' + fmt(R.humanAfterReady) + '</b></div>' +
     '<div class="small">goal ' + GOAL_SECONDS + ' s · submit landed ' + fmt(R.submitT, true) + ' (includes server waits)</div>' +
+    (R.cal ? '<div class="small">calendar ' + fmt(R.cal.time) + ' (goal ' + R.cal.goal + ' s)' + (R.code ? ' · code ' + fmt(R.code.time) + ' (goal ' + CODE_GOAL + ' s)' : '') + '</div>' : '') +
     '<div class="small">' + esc(R.outcome) + ' · <a href="#" id="openRes">full results</a></div>';
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1673,6 +2161,11 @@ var TIPS = { // how to do each item right; consistent with the checks run on the
   DatiAddizionaliPrenotante_2___testo: 'Click the Full residence address box and type (or autofill) the address while the dropdowns are still empty; the text is kept when the block hides. Never press Enter in this box.',
   keyboard: 'Park the keyboard focus on Booking Type (from the address box: Shift+Tab three times). When the block below disappears, press I, then Tab, O, then Tab, T and O quickly (Tourism). Use letters, not arrows or Space (on a Mac they open the list), and do not click the selects: an open list hides your keys from the trainer.',
   enter: 'Do not press Enter in the address box: the real page then sends the form at once with Passport type and Reason blank (sent as 0). Click FORWARD (or Tab to it: 7 presses from Reason) and press Enter on the confirm dialog, where OK is the default.',
+  noTypeEarly: 'The three lists load separately and any of them can come last (on Dec 13 Reason was late). A letter typed into a list that is still empty selects nothing, and you lose a second or two finding out. Type the letter, then look: the box must show the text (Individual booking, Ordinary, Tourism). If it is still blank, the list has not arrived; type the letter again when it has.',
+  straightMonth: 'The page opens on the current month. Before 3 pm work out how many months ahead the released day is (the panel says which month) and click > exactly that many times. Each month appears at once and its days get their colours about 0.3 s later (the server reply): count your clicks rather than waiting for green, and do not overshoot.',
+  rightDayFirst: 'Only the released day is green; the earlier weekdays are red and cannot be clicked, and the page lists the (0) bands of the month\'s first red day by itself. Ignore those: click the green day straight away (the panel says which date it is).',
+  bandBeforeBook: 'Book does nothing without a band: the page shows an Italian alert ("Non è stata selezionata nessuna fascia!") that you must close first. Click the band (it turns blue), then Book.',
+  firstSlot: 'After the green day, its two bands appear (09:30 - 10:30 and 11:00 - 12:00) with their free places in brackets. Click the top one (it turns blue): it is the first thing you reach, and either band is the same kind of appointment.',
   noEmpty: 'The site sends whatever is there, even empty fields, and would most likely refuse it. Before FORWARD you need Booking Type, Passport, Reason, address, PDF and the Privacy tick. Everything except Booking Type and Passport can be done during the dead time.'
 };
 var tipFor = null, tipHide = null;
@@ -1748,6 +2241,7 @@ function openResults(R, fresh) {
     (best != null && R.valid && R.humanAfterReady != null && R.humanAfterReady <= best ? ' (this run)' : '') + '</em>' +
     '<div class="landed" id="r-landed">Submit landed at <span id="r-submit">' + fmt(R.submitT, true) + '</span> after release' + (R.submitT != null ? ' (' + clockText(R.submitT) + ')' : '') +
     ' — includes server waits you cannot control (randomised)</div></div>' +
+    calSectionHtml(R) +
     '<h3 class="details">Details</h3>' +
     '<p class="small">Your time after the dropdowns were ready, rounded: <b id="r-human">' + fmt(R.humanAfterReady) + '</b></p>' +
     (warn.length ? '<ul class="warn">' + warn.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '<p class="good">No wasted clicks.</p>') +
@@ -1757,7 +2251,8 @@ function openResults(R, fresh) {
     kv('BOOK clicks (re-clicks that cancelled)', R.bookClicks + ' (' + R.reclicks + ')') + kv('Seconds thrown away by re-clicking', fmt(R.cancelledWaste)) +
     kv('Click that got the form / server answered', fmt(R.formClickT, true) + ' / ' + fmt(R.formAnswerT, true)) +
     kv('Form visible', fmt(R.formVisibleT, true)) + kv('Turnstile success', fmt(R.turnstileT, true)) + kv('Reason options ready', fmt(R.reasonReadyT, true)) +
-    kv('Dropdowns ready (Booking Type + Passport)', fmt(R.ddlReadyT, true)) +
+    kv('Booking Type / Passport options ready', fmt(R.btReadyT, true) + ' / ' + fmt(R.passportReadyT, true)) +
+    kv('All three lists ready' + (R.lastList ? ' (last: ' + R.lastList + ')' : ''), fmt(R.ddlReadyT, true)) +
     kv('FORWARD clicked', fmt(R.forwardT, true) + (R.forwardClicks > 1 ? ' (' + R.forwardClicks + ' clicks, first ' + fmt(R.forwardFirstT, true) + ')' : '')) +
     kv('Time on confirm dialog', fmt(R.confirmTime) + (R.confirmCancels ? ' (' + R.confirmCancels + ' not confirmed)' : '')) + kv('Submit (POST sent) via', fmt(R.submitT, true) + (R.submitVia ? ' — ' + esc(R.submitVia) : '')) + kv('POST answered', fmt(R.postEndT, true)) +
     '</table>' +
@@ -1769,6 +2264,26 @@ function openResults(R, fresh) {
   $s('ovl').scrollTop = 0;
   $s('resClose').onclick = closeResults;
   $s('resRestart').onclick = startRun;
+}
+function scoreHtml(id, title, v, goal, valid, invalidWhy, extra) {
+  var band = v != null ? headBand(v, goal) : null, face = faceFor(v, valid, goal);
+  return '<div class="headline sub" id="' + id + '"><span>' + esc(title) + '</span><div class="hl-row"><b class="hv" data-band="' + (band ? band[1] : '') + '" style="color:' + (band ? band[2] : '#222') + '">' + (v == null ? '—' : v.toFixed(2) + ' s') + '</b>' +
+    '<span class="emo sm2" role="img" aria-label="' + esc(face.meaning) + '" title="' + esc(face.meaning) + '">' + face.emoji + '</span>' +
+    '<span class="goal">goal: ' + goal + ' seconds' + (valid ? '' : '<br><span class="invalid">' + esc(invalidWhy) + '</span>') + '</span></div>' + (extra || '') + '</div>';
+}
+function calSectionHtml(R) {
+  if (!R.cal) return '';
+  var c = R.cal, out = '<h3>Calendar</h3>';
+  out += scoreHtml('r-cal', 'Calendar: from page shown to Book pressed', c.time, c.goal, c.valid, c.soldOutVariant ? 'sold out: no free day to book' : 'Book was not pressed with a band',
+    '<em>goal from the clicks needed: ' + Math.abs(c.needed) + ' month click(s) + ' + (c.targetAuto ? '' : 'green day + ') + 'band + Book' + (c.needed ? ', plus the month waits' : '') +
+    (c.bookResult ? ' · Book answered ' + (c.bookResult === 'ok' ? 'success' : '"Error!"') + ' at ' + fmt(c.answerT, true) : '') + ' · opened on the ' + (c.opened === 'target' ? 'target' : 'current') + ' month · released day ' + esc(c.target) + '</em>');
+  out += '<div class="bars" id="r-cal-bars">' + c.bars.map(function (b) {
+    var w = Math.min(1, b.v / BAR_FULL_SCALE) * 100;
+    return '<div class="br" data-key="' + b.key + '" data-colour="' + b.colour + '"><span class="br-l">' + esc(b.label) + '</span><span class="br-t"><span class="br-f c-' + b.colour + '" style="width:' + w.toFixed(1) + '%"></span></span><span class="br-v">' + b.v.toFixed(2) + ' s</span></div>';
+  }).join('') + (c.bars.length ? '' : '<p class="small">No clicks on the calendar.</p>') + '</div>';
+  if (R.code) out += scoreHtml('r-code', 'Code step: e-mail arrived → code confirmed', R.code.time, R.code.goal, R.code.time != null, R.code.mailT == null ? 'the e-mail had not arrived yet' : 'code not confirmed',
+    '<em>' + (R.code.tries ? R.code.tries + ' wrong code(s) · ' : '') + 'e-mail came ' + fmt(R.code.wait) + ' after Book (random 3–8 s, not scored) · unconfirmed step: the captured page has none</em>');
+  return out;
 }
 function kv(k, v) { return '<tr><td>' + esc(k) + '</td><td>' + v + '</td></tr>'; }
 function closeResults() { hideTip(); $s('ovl').hidden = true; }
@@ -1819,6 +2334,7 @@ function tick() {
     run.ended ? 'Finished: ' + run.outcome + '.' : t < 0 ? 'Waiting for the simulated release at 3:00:00 PM.' : 'Released ' + t.toFixed(1) + ' s ago.';
 }
 setInterval(function () { tick(); if (spinning) { favAngle += 0.6; drawFavicon(); } }, 100);
+setInterval(function () { try { renderRelease(); } catch (e) {} }, 10000);
 
 /* ------------------------------------------------------------------ wiring */
 function init() {
@@ -1859,7 +2375,26 @@ function init() {
   backBtn.addEventListener('click', backToList);
   fileIn.addEventListener('change', function () { /* name/size only; the file is never read */ });
   ['input', 'change'].forEach(function (ev) { byId('bookingForm').addEventListener(ev, onFieldEvent, true); });
-  D.addEventListener('keydown', function (e) { if (e.target && SELECTS.indexOf(e.target.id) >= 0) selKeyAt[e.target.id] = pnow(); }, true);
+  D.addEventListener('keydown', function (e) {
+    var id = e.target && e.target.id;
+    if (!id || SELECTS.indexOf(id) < 0) return;
+    selKeyAt[id] = pnow();
+    // a letter typed into a list whose options have not arrived yet selects nothing (as on the real page); note when it happened
+    if (active() && view === 'form' && e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      var arrived = { typeofbookingddl: run.btT, ddls_0: run.passportT, ddls_1: run.reasonT }[id];
+      if (arrived == null) run.typedEarly.push({ id: id, t: rel() });
+    }
+  }, true);
+  // calendar page
+  byId('pm-cal').addEventListener('click', calBodyClick);
+  byId('pm-cal-slots').addEventListener('click', function (e) { var el = e.target.closest('.fascia'); if (el) calSlotClick(el); });
+  [['pm-cal-prev', -1], ['pm-cal-next', 1]].forEach(function (a) {
+    var el = byId(a[0]);
+    el.addEventListener('click', function () { calNav(a[1]); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); calNav(a[1]); } });
+  });
+  byId('btnPrenotaNoOtp').addEventListener('click', calBook);
+  byId('pm-otp-form').addEventListener('submit', otpSubmit);
   D.addEventListener('pointerdown', function (e) {
     var path = e.composedPath ? e.composedPath() : [];
     if (path.indexOf(host) >= 0) return;                              // trainer panel / results / imitation dialog
@@ -1895,6 +2430,12 @@ function init() {
   $s('preset').onchange = function () { setPreset(this.value); };
   $s('halve').onchange = function () { setPreset(this.checked ? 'half' : 'recorded'); };
   $s('sellOut').onchange = function () { settings.sellOut = this.value; saveSettings(); };
+  $s('calOpen').onchange = function () { settings.calOpen = this.value; saveSettings(); };
+  $s('arrival').onchange = function () { settings.arrival = this.value; saveSettings(); };
+  $s('freePlaces').onchange = function () { settings.freePlaces = this.value; saveSettings(); };
+  $s('calendarStep').onchange = function () { settings.calendarStep = this.checked; saveSettings(); };
+  $s('otpStep').onchange = function () { settings.otpStep = this.checked; saveSettings(); };
+  $s('targetDate').onchange = function () { settings.targetDate = /^\d{4}-\d{2}-\d{2}$/.test(this.value) ? this.value : ''; saveSettings(); renderRelease(); };
   $s('jitter').onchange = function () { settings.jitter = this.checked; saveSettings(); };
   $s('showClock').onchange = function () { settings.showClock = this.checked; saveSettings(); renderPanel(); };
   $s('clearHist').onclick = function () { lsSet(HKEY, []); renderHistory(); };
@@ -1924,7 +2465,9 @@ function reportError(e) {
 window.addEventListener('error', function (e) { reportError(e.error || e.message); });
 
 // read-only hooks for automated tests
-window.__pmTrainer = { get run() { return run; }, get results() { return lastResults; }, get view() { return view; }, get nav() { return nav ? { kind: nav.kind, stage: nav.stage } : null; }, get popupOpen() { return !!popup; }, get embedded() { return embedded; }, get dialogsBlocked() { return dialogsBlocked; }, get storageOk() { return storageOk; }, get fakeOpen() { return !!fake; }, get alert() { return $s('alertBox').hidden ? null : $s('alertText').textContent; }, computeResults: computeResults, clockText: clockText, colour: colour, headBand: function (v) { return headBand(v)[1]; }, faceFor: faceFor, GOAL_SECONDS: GOAL_SECONDS, THRESHOLDS: THRESHOLDS, BAR_FULL_SCALE: BAR_FULL_SCALE };
+window.__pmTrainer = { get run() { return run; }, get results() { return lastResults; }, get view() { return view; }, get nav() { return nav ? { kind: nav.kind, stage: nav.stage } : null; }, get popupOpen() { return !!popup; }, get embedded() { return embedded; }, get dialogsBlocked() { return dialogsBlocked; }, get storageOk() { return storageOk; }, get fakeOpen() { return !!fake; }, get alert() { return $s('alertBox').hidden ? null : $s('alertText').textContent; }, computeResults: computeResults, clockText: clockText, releaseInfo: releaseInfo, releaseNote: releaseNote, calGoal: calGoal,
+  get cal() { return cal ? { view: cal.view, loaded: cal.loaded, target: dayIso(cal.target), today: dayIso(cal.today), needed: cal.needed, targetAuto: cal.targetAuto, openMonth: cal.openMonth, slotDay: cal.slotDay, picked: cal.picked, selSlot: cal.selSlot, soldOut: cal.soldOut, booked: cal.booked, places: cal.places.slice(), ended: cal.ended } : null; },
+  get mailCode() { return mailCode; }, set forceLate(v) { forceLate = v; }, set forceArrival(v) { forceArrival = v; }, set forceBook(v) { forceBook = v; }, set mailDelay(v) { mailDelayForce = v; }, arrivalPlan: function () { return arrivalPlan(); }, colour: colour, headBand: function (v) { return headBand(v)[1]; }, faceFor: faceFor, GOAL_SECONDS: GOAL_SECONDS, THRESHOLDS: THRESHOLDS, BAR_FULL_SCALE: BAR_FULL_SCALE };
 init();
 })();
 
